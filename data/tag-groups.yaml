@@ -1,0 +1,30 @@
+topics:
+  - inflation
+  - fx
+  - oil
+  - gas
+  - fiscal
+  - debt
+  - central-banks
+  - trade
+  - growth
+  - labor
+  - pmi
+
+regions:
+  - global
+  - us
+  - china
+  - euro-area
+  - mena
+  - gcc
+  - egypt
+  - iran
+  - turkey
+
+process:
+  - watchlist
+  - data-release
+  - policy
+  - markets
+  - conflict

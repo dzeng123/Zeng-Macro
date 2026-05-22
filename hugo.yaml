@@ -1,0 +1,25 @@
+baseURL: "https://zeng-macro.com/"
+locale: "en-us"
+title: "Zeng Macro"
+
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: true
+
+languages:
+  en:
+    languageName: "English"
+    weight: 1
+    title: "Zeng Macro"
+  zh:
+    languageName: "中文"
+    weight: 2
+    title: "曾观经济"
+
+taxonomies:
+  tag: "tags"
+  region: "regions"
+  source: "sources"
+
+params:
+  description: "Dry factual macro and MENA one-liner news wire."
+  defaultVisibility: "public"

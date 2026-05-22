@@ -1,0 +1,77 @@
+{{ define "main" }}
+
+<main class="wire-page">
+  <h1>{{ .Title }}</h1>
+
+  {{ with .Params.description }}
+    <p>{{ . }}</p>
+  {{ end }}
+
+  {{ $cutoff := now.AddDate 0 0 -7 }}
+
+  {{ range .Pages.ByDate.Reverse }}
+    {{ if ge .Date $cutoff }}
+
+      <section class="wire-edition">
+        <h2 class="wire-edition-title">
+          {{ if eq $.Site.Language.Lang "zh" }}
+            {{ .Date.Format "2006年1月2日" }} {{ upper .Params.edition }}
+          {{ else }}
+            {{ .Date.Format "January 2, 2006" }} {{ upper .Params.edition }}
+          {{ end }}
+        </h2>
+
+        <ul class="wire-list">
+          {{ range .Params.items }}
+            {{ if eq .visibility "public-wire" }}
+              <li class="wire-item">
+                <span class="wire-text">{{ .text }}</span>
+
+                {{ with .tags }}
+                  <span class="wire-tags">
+                    {{ range . }}
+                      <span class="tag tag-{{ . | urlize }}">#{{ . }}</span>
+                    {{ end }}
+                  </span>
+                {{ end }}
+
+                {{ with .source }}
+                  <span class="wire-source">
+                    | <a href="{{ .url }}" target="_blank" rel="noopener">{{ .publisher }} ↗</a>
+                  </span>
+                {{ end }}
+              </li>
+            {{ end }}
+          {{ end }}
+        </ul>
+      </section>
+
+    {{ end }}
+  {{ end }}
+
+  <h2 class="archive-title">
+    {{ if eq .Site.Language.Lang "zh" }}
+      较早存档
+    {{ else }}
+      Older Archive
+    {{ end }}
+  </h2>
+
+  <ul class="wire-list">
+    {{ range .Pages.ByDate.Reverse }}
+      {{ if lt .Date $cutoff }}
+        <li class="wire-item">
+          <a href="{{ .RelPermalink }}" class="wire-link">
+            {{ if eq $.Site.Language.Lang "zh" }}
+              {{ .Date.Format "2006年1月2日" }} {{ upper .Params.edition }}
+            {{ else }}
+              {{ .Date.Format "January 2, 2006" }} {{ upper .Params.edition }}
+            {{ end }}
+          </a>
+        </li>
+      {{ end }}
+    {{ end }}
+  </ul>
+</main>
+
+{{ end }}

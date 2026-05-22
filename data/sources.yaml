@@ -1,0 +1,640 @@
+# Zeng-Macro approved source directory
+# Version: v0.1
+# Purpose: guide collection for one-liner news wire candidates.
+# Principle: official/public sources first; avoid paywalled sources and generic homepages.
+# Notes:
+#   - Use stable source pages here; store exact article/release URLs in daily .md items.
+#   - "public_default" indicates whether facts from this source are usually eligible for public-wire consideration.
+#   - "exact_release_required" means daily items should link to the exact release/article, not this directory page.
+
+metadata:
+  schema_version: "0.1"
+  project: "Zeng-Macro"
+  last_updated: "2026-05-20"
+  source_policy:
+    preferred: ["official statistical agency", "central bank", "finance ministry", "treasury", "international organization"]
+    allowed_when_needed: ["AP", "accessible public news source"]
+    avoid: ["Reuters", "Bloomberg", "FT", "WSJ", "paywalled links", "generic homepages"]
+    exact_release_required: true
+
+countries:
+  us:
+    label: "United States"
+    tier: 1
+    sources:
+      - name: "BLS CPI"
+        publisher: "BLS"
+        url: "https://www.bls.gov/news.release/cpi.nr0.htm"
+        topics: ["inflation", "cpi"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Current CPI news release; use exact BLS release URL in daily items."
+      - name: "BLS PPI"
+        publisher: "BLS"
+        url: "https://www.bls.gov/news.release/ppi.nr0.htm"
+        topics: ["inflation", "ppi"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Producer Price Index current news release."
+      - name: "BLS Employment Situation"
+        publisher: "BLS"
+        url: "https://www.bls.gov/news.release/empsit.nr0.htm"
+        topics: ["labor", "employment", "wages"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Payrolls, unemployment rate, earnings, labor force indicators."
+      - name: "BEA GDP"
+        publisher: "BEA"
+        url: "https://www.bea.gov/data/gdp/gross-domestic-product"
+        topics: ["growth", "gdp"]
+        frequency: "quarterly"
+        public_default: true
+        exact_release_required: true
+        notes: "Use latest BEA GDP release or table page."
+      - name: "Census Monthly Retail Trade"
+        publisher: "US Census"
+        url: "https://www.census.gov/retail/sales.html"
+        topics: ["growth", "consumption", "retail-sales"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Advance monthly retail and food services sales."
+      - name: "Federal Reserve Industrial Production"
+        publisher: "Federal Reserve"
+        url: "https://www.federalreserve.gov/releases/g17/current/default.htm"
+        topics: ["growth", "manufacturing", "industrial-production"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Industrial production and capacity utilization."
+      - name: "Federal Reserve FOMC Calendar"
+        publisher: "Federal Reserve"
+        url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+        topics: ["fed", "rates", "central-banks", "minutes"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Statements, minutes, implementation notes, and SEP links."
+      - name: "Federal Reserve Calendar"
+        publisher: "Federal Reserve"
+        url: "https://www.federalreserve.gov/newsevents/calendar.htm"
+        topics: ["fed", "speeches", "calendar"]
+        frequency: "daily"
+        public_default: false
+        exact_release_required: true
+        notes: "Use for Fed speeches, calendar events, and data-release timing."
+      - name: "Treasury Daily Treasury Rates"
+        publisher: "US Treasury"
+        url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
+        topics: ["rates", "bonds", "treasury"]
+        frequency: "daily"
+        public_default: false
+        exact_release_required: false
+        notes: "Use for Treasury yield facts when market source is needed."
+
+  china:
+    label: "China"
+    tier: 1
+    sources:
+      - name: "NBS Latest Releases"
+        publisher: "NBS"
+        url: "https://www.stats.gov.cn/english/PressRelease/"
+        topics: ["growth", "inflation", "trade", "property", "industrial-production", "retail-sales"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact NBS release pages for national economy, CPI, PPI, retail sales, fixed-asset investment, property, and industry."
+      - name: "PBOC Monetary Policy"
+        publisher: "PBOC"
+        url: "https://www.pbc.gov.cn/en/3688006/3688110/index.html"
+        topics: ["pboc", "rates", "central-banks", "credit"]
+        frequency: "event-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact PBOC announcement or monetary policy report links."
+      - name: "China Money LPR"
+        publisher: "China Foreign Exchange Trade System"
+        url: "https://www.chinamoney.com.cn/english/bmklpr/"
+        topics: ["pboc", "rates", "lpr", "credit"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: false
+        notes: "Official LPR publication platform; useful when PBOC English page is sparse."
+      - name: "China Customs Statistics"
+        publisher: "GACC"
+        url: "http://english.customs.gov.cn/statics/report/monthly.html"
+        topics: ["trade", "exports", "imports"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact customs monthly trade page when available."
+
+  euro_area:
+    label: "Euro Area / EU"
+    tier: 1
+    sources:
+      - name: "Eurostat Euro Indicators"
+        publisher: "Eurostat"
+        url: "https://ec.europa.eu/eurostat/news/euro-indicators"
+        topics: ["growth", "gdp", "inflation", "industrial-production", "ppi", "labor", "trade"]
+        frequency: "daily-release-calendar"
+        public_default: true
+        exact_release_required: true
+        notes: "Main source for euro area GDP, HICP, unemployment, industry, trade, and producer prices."
+      - name: "Eurostat Release Calendar"
+        publisher: "Eurostat"
+        url: "https://ec.europa.eu/eurostat/news/release-calendar"
+        topics: ["calendar", "eurostat"]
+        frequency: "daily"
+        public_default: false
+        exact_release_required: false
+        notes: "Use for upcoming Eurostat release timing."
+      - name: "ECB Monetary Policy Decisions"
+        publisher: "ECB"
+        url: "https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html"
+        topics: ["ecb", "rates", "central-banks"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact ECB monetary policy decision page."
+      - name: "ECB Economic Bulletin"
+        publisher: "ECB"
+        url: "https://www.ecb.europa.eu/press/economic-bulletin/html/index.en.html"
+        topics: ["ecb", "macro", "inflation", "growth"]
+        frequency: "meeting-based"
+        public_default: false
+        exact_release_required: true
+        notes: "Usually archive-only unless contains high-signal new assessment."
+
+  germany:
+    label: "Germany"
+    tier: 1
+    sources:
+      - name: "Destatis Press Releases"
+        publisher: "Destatis"
+        url: "https://www.destatis.de/EN/Press/press_node.html"
+        topics: ["growth", "gdp", "inflation", "ppi", "industrial-production", "orders", "trade"]
+        frequency: "daily-release-calendar"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact Destatis press release page for daily items."
+      - name: "Destatis CPI"
+        publisher: "Destatis"
+        url: "https://www.destatis.de/EN/Themes/Economy/Prices/Consumer-Price-Index/_node.html"
+        topics: ["inflation", "cpi"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "CPI/HICP pages and latest releases."
+      - name: "Destatis Producer Prices"
+        publisher: "Destatis"
+        url: "https://www.destatis.de/EN/Themes/Economy/Prices/Producer-Price-Index-For-Industrial-Products/_node.html"
+        topics: ["inflation", "ppi"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Producer prices for industrial products."
+      - name: "Bundesbank Press"
+        publisher: "Bundesbank"
+        url: "https://www.bundesbank.de/en/press"
+        topics: ["bundesbank", "financial-conditions", "macro"]
+        frequency: "event-based"
+        public_default: false
+        exact_release_required: true
+        notes: "Use sparingly for high-signal Bundesbank analysis or policy comments."
+
+  uk:
+    label: "United Kingdom"
+    tier: 1
+    sources:
+      - name: "ONS Economy Releases"
+        publisher: "ONS"
+        url: "https://www.ons.gov.uk/economy"
+        topics: ["growth", "inflation", "labor", "retail-sales", "trade", "housing"]
+        frequency: "daily-release-calendar"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact ONS bulletin pages for CPI, labor market, GDP, retail sales, trade, and housing."
+      - name: "ONS Release Calendar"
+        publisher: "ONS"
+        url: "https://www.ons.gov.uk/releasecalendar"
+        topics: ["calendar", "ons"]
+        frequency: "daily"
+        public_default: false
+        exact_release_required: false
+        notes: "Use for release timing."
+      - name: "Bank of England Monetary Policy Summary and Minutes"
+        publisher: "Bank of England"
+        url: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes"
+        topics: ["boe", "rates", "central-banks", "minutes"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact meeting page for Bank Rate decisions and minutes."
+      - name: "Bank of England Speeches"
+        publisher: "Bank of England"
+        url: "https://www.bankofengland.co.uk/news/speeches"
+        topics: ["boe", "speeches", "central-banks"]
+        frequency: "event-based"
+        public_default: false
+        exact_release_required: true
+        notes: "Usually archive-only unless market-moving or policy-signal content."
+
+  japan:
+    label: "Japan"
+    tier: 1
+    sources:
+      - name: "Cabinet Office Quarterly GDP"
+        publisher: "Cabinet Office Japan"
+        url: "https://www.esri.cao.go.jp/en/sna/sokuhou/sokuhou_top.html"
+        topics: ["growth", "gdp"]
+        frequency: "quarterly"
+        public_default: true
+        exact_release_required: true
+        notes: "Quarterly preliminary and revised GDP estimates."
+      - name: "Statistics Bureau CPI"
+        publisher: "Statistics Bureau Japan"
+        url: "https://www.stat.go.jp/english/data/cpi/1581-z.html"
+        topics: ["inflation", "cpi"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "National CPI and Tokyo CPI pages."
+      - name: "METI Indices of Industrial Production"
+        publisher: "METI"
+        url: "https://www.meti.go.jp/english/statistics/tyo/iip/index.html"
+        topics: ["growth", "manufacturing", "industrial-production"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Japan industrial production indicators."
+      - name: "Bank of Japan Monetary Policy"
+        publisher: "Bank of Japan"
+        url: "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm"
+        topics: ["boj", "rates", "central-banks"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact BOJ statement or outlook page."
+
+  india:
+    label: "India"
+    tier: 2
+    sources:
+      - name: "MoSPI Press Releases"
+        publisher: "MoSPI"
+        url: "https://www.mospi.gov.in/press-release"
+        topics: ["growth", "gdp", "inflation", "iip", "labor"]
+        frequency: "monthly-quarterly"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact MoSPI press release for CPI, IIP, GDP, and other official statistics."
+      - name: "Reserve Bank of India Monetary Policy"
+        publisher: "RBI"
+        url: "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx"
+        topics: ["rbi", "rates", "central-banks", "credit"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact RBI press release or MPC statement."
+
+  canada:
+    label: "Canada"
+    tier: 2
+    sources:
+      - name: "Statistics Canada The Daily"
+        publisher: "Statistics Canada"
+        url: "https://www150.statcan.gc.ca/n1/dai-quo/index-eng.htm"
+        topics: ["growth", "gdp", "inflation", "labor", "retail-sales", "trade", "housing"]
+        frequency: "daily-release-calendar"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact Daily release for CPI, GDP, labor, retail, trade, manufacturing, housing."
+      - name: "Bank of Canada Rate Announcements"
+        publisher: "Bank of Canada"
+        url: "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/"
+        topics: ["boc", "rates", "central-banks"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact policy announcement page."
+      - name: "Bank of Canada Monetary Policy Report"
+        publisher: "Bank of Canada"
+        url: "https://www.bankofcanada.ca/publications/mpr/"
+        topics: ["boc", "forecast", "inflation", "growth"]
+        frequency: "quarterly"
+        public_default: false
+        exact_release_required: true
+        notes: "Usually archive-only unless major forecast revision."
+
+  australia:
+    label: "Australia"
+    tier: 2
+    sources:
+      - name: "ABS Latest Releases"
+        publisher: "ABS"
+        url: "https://www.abs.gov.au/statistics/latest-releases"
+        topics: ["growth", "gdp", "inflation", "labor", "retail-sales", "trade"]
+        frequency: "daily-release-calendar"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact ABS release for CPI, labor force, GDP, retail trade, trade."
+      - name: "RBA Monetary Policy Decisions"
+        publisher: "RBA"
+        url: "https://www.rba.gov.au/monetary-policy/int-rate-decisions/"
+        topics: ["rba", "rates", "central-banks"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact decision statement, minutes, or speech page."
+      - name: "RBA Minutes"
+        publisher: "RBA"
+        url: "https://www.rba.gov.au/monetary-policy/rba-board-minutes/"
+        topics: ["rba", "minutes", "rates", "central-banks"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Monetary Policy Board minutes."
+
+  south_korea:
+    label: "South Korea"
+    tier: 2
+    sources:
+      - name: "KOSIS"
+        publisher: "KOSIS"
+        url: "https://kosis.kr/eng/"
+        topics: ["growth", "gdp", "inflation", "labor", "industrial-production", "trade"]
+        frequency: "monthly-quarterly"
+        public_default: true
+        exact_release_required: true
+        notes: "Official statistical portal; use exact table or release when available."
+      - name: "Statistics Korea Press Releases"
+        publisher: "Statistics Korea"
+        url: "https://kostat.go.kr/board.es?mid=a20101000000&bid=11729"
+        topics: ["inflation", "labor", "industrial-production", "retail-sales"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact Statistics Korea press release where available."
+      - name: "Bank of Korea Monetary Policy Decisions"
+        publisher: "Bank of Korea"
+        url: "https://www.bok.or.kr/eng/bbs/E0000634/list.do?menuNo=400069"
+        topics: ["bok", "rates", "central-banks"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact BOK rate decision or minutes page."
+
+  taiwan:
+    label: "Taiwan"
+    tier: 2
+    sources:
+      - name: "DGBAS Latest Indicators"
+        publisher: "DGBAS"
+        url: "https://eng.dgbas.gov.tw/"
+        topics: ["growth", "gdp", "inflation", "labor", "industrial-production"]
+        frequency: "monthly-quarterly"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact DGBAS release for GDP, CPI, unemployment, industrial production."
+      - name: "Taiwan MOF Trade Statistics"
+        publisher: "Taiwan MOF"
+        url: "https://www.mof.gov.tw/Eng/singlehtml/f48d641f159a4866b1d31c0916fbcc71"
+        topics: ["trade", "exports", "imports"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact monthly trade statistics release when available."
+      - name: "Central Bank of the Republic of China Monetary Policy"
+        publisher: "Taiwan Central Bank"
+        url: "https://www.cbc.gov.tw/en/lp-432-2.html"
+        topics: ["rates", "central-banks", "currency"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact policy or press release page."
+
+  brazil:
+    label: "Brazil"
+    tier: 2
+    sources:
+      - name: "IBGE News Agency"
+        publisher: "IBGE"
+        url: "https://agenciadenoticias.ibge.gov.br/en/"
+        topics: ["growth", "gdp", "inflation", "industrial-production", "retail-sales", "labor"]
+        frequency: "daily-release-calendar"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact IBGE English news release where available."
+      - name: "BCB Copom"
+        publisher: "Banco Central do Brasil"
+        url: "https://www.bcb.gov.br/en/monetarypolicy/copomstatements"
+        topics: ["bcb", "rates", "central-banks", "inflation"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact Copom statement or minutes page."
+      - name: "BCB Focus Report"
+        publisher: "Banco Central do Brasil"
+        url: "https://www.bcb.gov.br/en/publications/focusmarketreadout"
+        topics: ["forecast", "inflation", "growth", "rates"]
+        frequency: "weekly"
+        public_default: false
+        exact_release_required: true
+        notes: "Usually archive-only unless forecast revisions are macro-relevant."
+
+  mexico:
+    label: "Mexico"
+    tier: 2
+    sources:
+      - name: "INEGI Press Room"
+        publisher: "INEGI"
+        url: "https://en.www.inegi.org.mx/app/saladeprensa/"
+        topics: ["growth", "gdp", "inflation", "industrial-production", "retail-sales", "labor"]
+        frequency: "daily-release-calendar"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact INEGI press release for CPI, GDP, industrial activity, employment, retail."
+      - name: "Banco de México Monetary Policy Announcements"
+        publisher: "Banco de México"
+        url: "https://www.banxico.org.mx/publications-and-press/announcements-of-monetary-policy-decisions/announcements-monetary-policy.html"
+        topics: ["banxico", "rates", "central-banks", "inflation"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact policy announcement or minutes."
+      - name: "Banco de México Minutes"
+        publisher: "Banco de México"
+        url: "https://www.banxico.org.mx/publications-and-press/minutes-of-the-board-of-governors-meetings-regardi/minutes-monetary-policy-decisions.html"
+        topics: ["banxico", "minutes", "rates", "central-banks"]
+        frequency: "meeting-based"
+        public_default: false
+        exact_release_required: true
+        notes: "Usually archive-only unless minutes add material policy signal."
+
+  turkey:
+    label: "Turkey"
+    tier: 2
+    sources:
+      - name: "TurkStat Press Releases"
+        publisher: "TurkStat"
+        url: "https://www.tuik.gov.tr/en/"
+        topics: ["growth", "gdp", "inflation", "industrial-production", "trade", "labor"]
+        frequency: "monthly-quarterly"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact TurkStat release for CPI, GDP, industrial production, labor, trade."
+      - name: "CBRT Monetary Policy Committee"
+        publisher: "CBRT"
+        url: "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases"
+        topics: ["cbrt", "rates", "central-banks", "inflation"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact MPC decision or press release."
+      - name: "CBRT Statistics"
+        publisher: "CBRT"
+        url: "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Statistics"
+        topics: ["fx", "reserves", "credit", "balance-of-payments"]
+        frequency: "monthly-daily"
+        public_default: false
+        exact_release_required: true
+        notes: "Use for FX, reserves, BOP, credit, and financial statistics."
+
+  russia:
+    label: "Russia"
+    tier: 2
+    sources:
+      - name: "Rosstat English"
+        publisher: "Rosstat"
+        url: "https://eng.rosstat.gov.ru/"
+        topics: ["growth", "gdp", "inflation", "industrial-production", "labor"]
+        frequency: "monthly-quarterly"
+        public_default: false
+        exact_release_required: true
+        notes: "Use with caution; prioritize clearly dated official releases."
+      - name: "Bank of Russia Key Rate"
+        publisher: "Bank of Russia"
+        url: "https://www.cbr.ru/eng/press/keypr/"
+        topics: ["cbr", "rates", "central-banks", "inflation"]
+        frequency: "meeting-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact key-rate press release."
+      - name: "Bank of Russia Statistics"
+        publisher: "Bank of Russia"
+        url: "https://www.cbr.ru/eng/statistics/"
+        topics: ["fx", "reserves", "credit", "financial-conditions"]
+        frequency: "daily-monthly"
+        public_default: false
+        exact_release_required: true
+        notes: "Useful for archive layer and macro-financial stress monitoring."
+
+  switzerland:
+    label: "Switzerland"
+    tier: 2
+    sources:
+      - name: "Swiss FSO CPI"
+        publisher: "Swiss FSO"
+        url: "https://www.bfs.admin.ch/bfs/en/home/statistics/prices/consumer-price-index.html"
+        topics: ["inflation", "cpi"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact FSO CPI release."
+      - name: "Swiss FSO Economy"
+        publisher: "Swiss FSO"
+        url: "https://www.bfs.admin.ch/bfs/en/home/statistics/national-economy.html"
+        topics: ["growth", "gdp", "labor", "trade"]
+        frequency: "monthly-quarterly"
+        public_default: false
+        exact_release_required: true
+        notes: "Use exact FSO release when relevant."
+      - name: "Swiss National Bank Monetary Policy Assessments"
+        publisher: "SNB"
+        url: "https://www.snb.ch/en/publications/communication/press-releases"
+        topics: ["snb", "rates", "central-banks", "fx"]
+        frequency: "quarterly-event-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact SNB monetary policy assessment or press release."
+
+cross_country:
+  global:
+    label: "Global / Institutions"
+    sources:
+      - name: "IMF Publications"
+        publisher: "IMF"
+        url: "https://www.imf.org/en/Publications"
+        topics: ["imf", "growth", "forecast", "financial-stability", "fiscal"]
+        frequency: "event-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact WEO, GFSR, Fiscal Monitor, blog, or press release page."
+      - name: "World Bank Global Economic Prospects"
+        publisher: "World Bank"
+        url: "https://www.worldbank.org/en/publication/global-economic-prospects"
+        topics: ["world-bank", "growth", "forecast"]
+        frequency: "semiannual"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact report page."
+      - name: "OECD Economic Outlook"
+        publisher: "OECD"
+        url: "https://www.oecd.org/en/publications/oecd-economic-outlook_16097408.html"
+        topics: ["oecd", "growth", "forecast"]
+        frequency: "semiannual"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact outlook page."
+      - name: "WTO News and Events"
+        publisher: "WTO"
+        url: "https://www.wto.org/english/news_e/news_e.htm"
+        topics: ["trade", "wto", "tariffs"]
+        frequency: "event-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact WTO news release or report page."
+      - name: "UNCTAD Press Material"
+        publisher: "UNCTAD"
+        url: "https://unctad.org/news"
+        topics: ["trade", "development", "forecast", "commodities"]
+        frequency: "event-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact UNCTAD news or report page."
+      - name: "EIA Short-Term Energy Outlook"
+        publisher: "EIA"
+        url: "https://www.eia.gov/outlooks/steo/"
+        topics: ["oil", "energy", "commodities", "forecast"]
+        frequency: "monthly"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact STEO page or section."
+      - name: "EIA Weekly Petroleum Status Report"
+        publisher: "EIA"
+        url: "https://www.eia.gov/petroleum/supply/weekly/"
+        topics: ["oil", "energy", "inventories"]
+        frequency: "weekly"
+        public_default: false
+        exact_release_required: true
+        notes: "Usually archive-only unless oil-market shock is material."
+      - name: "OPEC Press Releases"
+        publisher: "OPEC"
+        url: "https://www.opec.org/opec_web/en/press_room/28.htm"
+        topics: ["oil", "energy", "opec"]
+        frequency: "event-based"
+        public_default: true
+        exact_release_required: true
+        notes: "Use exact OPEC press release."
+      - name: "AP Business"
+        publisher: "AP"
+        url: "https://apnews.com/hub/business"
+        topics: ["markets", "oil", "equities", "bonds", "macro-news"]
+        frequency: "daily"
+        public_default: false
+        exact_release_required: true
+        notes: "Accessible public news fallback when no official source directly supports market-close facts."

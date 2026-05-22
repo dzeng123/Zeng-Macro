@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
+  {{ $style := resources.Get "css/custom.css" }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+</head>
+
+<body>
+  <nav class="language-switcher">
+  <a href="/en/wires/">English</a>
+  <span>|</span>
+  <a href="/zh/wires/">中文</a>
+  </nav>
+  {{ block "main" . }}{{ end }}
+</body>
+</html>

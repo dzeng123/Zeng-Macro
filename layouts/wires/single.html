@@ -1,0 +1,35 @@
+{{ define "main" }}
+
+<main class="wire-page">
+  <h1>{{ .Title }}</h1>
+
+  {{ with .Params.summary }}
+    <p>{{ . }}</p>
+  {{ end }}
+
+  <ul class="wire-list">
+    {{ range .Params.items }}
+      {{ if eq .visibility "public-wire" }}
+        <li class="wire-item">
+          <span class="wire-text">{{ .text }}</span>
+
+          {{ with .tags }}
+            <span class="wire-tags">
+              {{ range . }}
+                <span class="tag tag-{{ . | urlize }}">#{{ . }}</span>
+              {{ end }}
+            </span>
+          {{ end }}
+
+          {{ with .source }}
+            <span class="wire-source">
+              | <a href="{{ .url }}" target="_blank" rel="noopener">{{ .publisher }} ↗</a>
+            </span>
+          {{ end }}
+        </li>
+      {{ end }}
+    {{ end }}
+  </ul>
+</main>
+
+{{ end }}
