@@ -53,9 +53,15 @@ def update_file(path: Path) -> bool:
 
     all_tags = set()
 
-    for item_match in ITEM_TAGS_RE.finditer(front_matter):
-        raw_tags = item_match.group(1)
-        all_tags.update(parse_inline_tags(raw_tags))
+    item_blocks = re.split(r'\n\s+- id:\s+', front_matter)
+
+    for block in item_blocks[1:]:
+        if not re.search(r'^\s+visibility:\s*"public-wire"\s*$', block, re.MULTILINE):
+            continue
+
+        for item_match in ITEM_TAGS_RE.finditer(block):
+            raw_tags = item_match.group(1)
+            all_tags.update(parse_inline_tags(raw_tags))
 
     if not all_tags:
         print(f"SKIP: no item tags found: {path.name}")
