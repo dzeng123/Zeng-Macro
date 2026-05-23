@@ -19,6 +19,7 @@ taxonomies:
   tag: "tags"
   region: "regions"
   source: "sources"
+  week: "weeks"
 
 params:
   description: "Dry factual macro and MENA one-liner news wire."

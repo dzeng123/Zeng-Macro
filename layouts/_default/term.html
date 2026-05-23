@@ -1,0 +1,62 @@
+{{ define "main" }}
+
+<main class="wire-page">
+  {{ $term := .Data.Term }}
+
+  <h1>
+    {{ if eq .Site.Language.Lang "zh" }}
+      标签：#{{ $term }}
+    {{ else }}
+      Tag: #{{ $term }}
+    {{ end }}
+  </h1>
+
+  {{ range .Pages.ByDate.Reverse }}
+    <section class="wire-edition">
+      <h2 class="wire-edition-title">
+        {{ if eq $.Site.Language.Lang "zh" }}
+          {{ .Date.Format "2006年1月2日" }} {{ upper .Params.edition }}
+        {{ else }}
+          {{ .Date.Format "January 2, 2006" }} {{ upper .Params.edition }}
+        {{ end }}
+      </h2>
+
+      <ul class="wire-list">
+        {{ range .Params.items }}
+          {{ $item := . }}
+          {{ $show := false }}
+
+          {{ with $item.tags }}
+            {{ range . }}
+              {{ if eq (. | lower) $term }}
+                {{ $show = true }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+
+          {{ if and (eq $item.visibility "public-wire") $show }}
+            <li class="wire-item">
+              <span class="wire-text">{{ $item.text }}</span>
+
+              {{ with $item.tags }}
+                <span class="wire-tags">
+                  {{ range . }}
+                    <a class="tag tag-{{ . | lower | urlize }}" href="{{ printf "/tags/%s/" (. | lower | urlize) | relLangURL }}">#{{ . }}</a>
+                  {{ end }}
+                </span>
+              {{ end }}
+
+              {{ with $item.source }}
+                <span class="wire-source">
+                  | <a href="{{ .url }}" target="_blank" rel="noopener">{{ .publisher }} ↗</a>
+                </span>
+              {{ end }}
+            </li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+</main>
+
+{{ end }}

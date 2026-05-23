@@ -1,7 +1,8 @@
 public/
 resources/
-.hugo_build.lock
-
+_private/
 Archive_*/
 z_/
+
+.hugo_build.lock
 *.zzz
