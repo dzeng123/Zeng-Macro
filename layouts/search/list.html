@@ -1,0 +1,166 @@
+{{ define "main" }}
+
+<main class="wire-page">
+  <h1>{{ .Title }}</h1>
+
+  {{ with .Params.description }}
+    <p>{{ . }}</p>
+  {{ end }}
+
+  <div class="active-tags-box">
+    <strong>
+      {{ if eq .Site.Language.Lang "zh" }}
+        当前筛选：
+      {{ else }}
+        Active filters:
+      {{ end }}
+    </strong>
+    <span id="active-tags"></span>
+    <a id="clear-tags" href="{{ "/wires/" | relLangURL }}" class="clear-tags">
+      {{ if eq .Site.Language.Lang "zh" }}清除{{ else }}Clear{{ end }}
+    </a>
+  </div>
+
+  <div id="no-results" class="no-results" style="display:none;">
+    {{ if eq .Site.Language.Lang "zh" }}
+      没有找到同时包含这些标签的新闻。
+    {{ else }}
+      No one-liners found for this tag combination.
+    {{ end }}
+  </div>
+
+  {{ range where .Site.RegularPages "Section" "wires" }}
+    <section class="wire-edition tag-search-section">
+      <h2 class="wire-edition-title">
+        {{ if eq $.Site.Language.Lang "zh" }}
+          {{ .Date.Format "2006年1月2日" }} {{ upper .Params.edition }}
+        {{ else }}
+          {{ .Date.Format "January 2, 2006" }} {{ upper .Params.edition }}
+        {{ end }}
+      </h2>
+
+      <ul class="wire-list">
+        {{ range .Params.items }}
+          {{ if eq .visibility "public-wire" }}
+            <li class="wire-item tag-search-item" data-tags="{{ delimit .tags "|" }}">
+              <span class="wire-text">{{ .text }}</span>
+
+              {{ with .tags }}
+                <span class="wire-tags">
+                  {{ range . }}
+                    <a class="tag tag-{{ . | lower | urlize }} search-tag" href="#" data-tag="{{ . | lower | urlize }}">#{{ . }}</a>
+                  {{ end }}
+                </span>
+              {{ end }}
+
+              {{ with .source }}
+                <span class="wire-source">
+                  | <a href="{{ .url }}" target="_blank" rel="noopener">{{ .publisher }} ↗</a>
+                </span>
+              {{ end }}
+            </li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+</main>
+
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const raw = params.get("tags") || "";
+  const activeTags = raw
+    .split(",")
+    .map(t => t.trim().toLowerCase())
+    .filter(Boolean);
+
+  const activeBox = document.getElementById("active-tags");
+  const noResults = document.getElementById("no-results");
+  const sections = document.querySelectorAll(".tag-search-section");
+
+  function tagUrl(tags) {
+    const path = window.location.pathname;
+    return path + "?tags=" + encodeURIComponent(tags.join(","));
+  }
+
+  document.querySelectorAll(".search-tag").forEach(link => {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+
+      const tag = this.dataset.tag;
+      let nextTags = [...activeTags];
+
+      if (nextTags.includes(tag)) {
+        nextTags = nextTags.filter(t => t !== tag);
+      } else {
+        nextTags.push(tag);
+      }
+
+      if (nextTags.length === 0) {
+        window.location.href = window.location.pathname;
+      } else {
+        window.location.href = tagUrl(nextTags);
+      }
+    });
+  });
+
+  if (activeTags.length === 0) {
+    activeBox.textContent = "none";
+  } else {
+    activeTags.forEach(tag => {
+      const chip = document.createElement("a");
+      chip.className = "tag";
+      chip.href = "#";
+      chip.textContent = "#" + tag;
+
+      chip.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const nextTags = activeTags.filter(t => t !== tag);
+
+        if (nextTags.length === 0) {
+          window.location.href = "{{ "/wires/" | relLangURL }}";
+        } else {
+          window.location.href = tagUrl(nextTags);
+        }
+      });
+
+      activeBox.appendChild(chip);
+    });
+  }
+
+  let totalVisible = 0;
+
+  sections.forEach(section => {
+    let sectionVisible = 0;
+    const items = section.querySelectorAll(".tag-search-item");
+
+    items.forEach(item => {
+      const itemTags = (item.dataset.tags || "")
+        .split("|")
+        .map(t => t.trim().toLowerCase())
+        .filter(Boolean);
+
+      const match = activeTags.length === 0
+        ? true
+        : activeTags.every(tag => itemTags.includes(tag));
+
+      item.style.display = match ? "" : "none";
+
+      if (match) {
+        sectionVisible += 1;
+        totalVisible += 1;
+      }
+    });
+
+    section.style.display = sectionVisible > 0 ? "" : "none";
+  });
+
+  if (totalVisible === 0) {
+    noResults.style.display = "";
+  }
+})();
+</script>
+
+{{ end }}

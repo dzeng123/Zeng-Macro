@@ -41,7 +41,7 @@
               {{ with $item.tags }}
                 <span class="wire-tags">
                   {{ range . }}
-                    <a class="tag tag-{{ . | lower | urlize }}" href="{{ printf "/tags/%s/" (. | lower | urlize) | relLangURL }}">#{{ . }}</a>
+                    <a class="tag tag-{{ . | lower | urlize }}" href="{{ printf "/search/?tags=%s" (. | lower | urlize) | relLangURL }}">#{{ . }}</a>
                   {{ end }}
                 </span>
               {{ end }}

@@ -173,3 +173,26 @@ h1 {
   background: #f1f5f9;
   color: #475569;
 }
+
+
+.active-tags-box {
+  margin: 1rem 0 1.5rem 0;
+  color: #374151;
+}
+
+.clear-tags {
+  margin-left: 0.75rem;
+  font-size: 0.9rem;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.clear-tags:hover {
+  text-decoration: underline;
+}
+
+.no-results {
+  margin: 1.5rem 0;
+  color: #6b7280;
+  font-style: italic;
+}
