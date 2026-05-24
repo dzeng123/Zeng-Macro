@@ -1,6 +1,6 @@
 ---
-title: "Zeng Macro: One-Liner News"
-description: "One-liners on global macro and market developments."
+title: "Zeng Macro: News Wire"
+description: "One-liners tracking global macro and markets."
 ---
 
 Each item is source-backed and tagged for topic and region.
