@@ -478,7 +478,14 @@ body[data-theme="dark"] .tag-borrowing {
   .wire-text {
     display: block;
     margin-bottom: 1px;
+  }
+
+  html[lang="zh"] .wire-text {
     font-weight: 500;
+  }
+
+  html[lang="en"] .wire-text {
+    font-weight: 600;
   }
 
   .wire-tags {
