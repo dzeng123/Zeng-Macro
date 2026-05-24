@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ .Site.Language.Lang }}">
 <head>
   <meta charset="utf-8">
   <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
@@ -7,12 +7,44 @@
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 </head>
 
-<body>
-  <nav class="language-switcher">
-  <a href="/en/wires/">English</a>
-  <span>|</span>
-  <a href="/zh/wires/">中文</a>
-  </nav>
+<body data-theme="light">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <nav class="language-switcher">
+        <a href="/en/wires/" class="{{ if eq .Site.Language.Lang "en" }}active{{ end }}">English</a>
+        <span>|</span>
+        <a href="/zh/wires/" class="{{ if eq .Site.Language.Lang "zh" }}active{{ end }}">中文</a>
+      </nav>
+
+      <nav class="theme-switcher" aria-label="Color mode">
+        <button type="button" class="theme-button" data-theme-choice="light">Light</button>
+        <span>|</span>
+        <button type="button" class="theme-button" data-theme-choice="dark">Dark</button>
+      </nav>
+    </div>
+  </header>
+
   {{ block "main" . }}{{ end }}
+
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark") {
+        document.body.setAttribute("data-theme", "dark");
+      }
+    })();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const buttons = document.querySelectorAll(".theme-button");
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          const chosenTheme = button.getAttribute("data-theme-choice");
+          document.body.setAttribute("data-theme", chosenTheme);
+          localStorage.setItem("theme", chosenTheme);
+        });
+      });
+    });
+  </script>
 </body>
 </html>

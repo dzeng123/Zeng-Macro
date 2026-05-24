@@ -196,3 +196,205 @@ h1 {
   color: #6b7280;
   font-style: italic;
 }
+
+
+.site-header {
+  width: 100%;
+  margin: 18px 0 28px 0;
+}
+
+.site-header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.language-switcher,
+.theme-switcher {
+  font-size: 1.0rem;
+  line-height: 1.4;
+}
+
+.language-switcher a,
+.theme-button {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.language-switcher a:hover,
+.theme-button:hover {
+  text-decoration: underline;
+}
+
+.language-switcher a.active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.theme-switcher {
+  white-space: nowrap;
+}
+
+.theme-button {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Theme colors */
+body {
+  background: #ffffff;
+  color: #0f172a;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+body[data-theme="dark"] {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+/* General text */
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3 {
+  color: #f8fafc;
+}
+
+body[data-theme="dark"] p,
+body[data-theme="dark"] .wire-text {
+  color: #e5e7eb;
+}
+
+/* Links */
+body[data-theme="dark"] a,
+body[data-theme="dark"] .theme-button {
+  color: #93c5fd;
+}
+
+body[data-theme="dark"] a:hover,
+body[data-theme="dark"] .theme-button:hover {
+  color: #bfdbfe;
+}
+
+/* Wire rows */
+body[data-theme="dark"] .wire-item {
+  border-bottom-color: #334155;
+}
+
+/* Source text */
+body[data-theme="dark"] .wire-source {
+  color: #cbd5e1;
+}
+
+/* Tag chips: keep existing colors, but soften them slightly in dark mode */
+body[data-theme="dark"] .tag {
+  opacity: 0.9;
+}
+
+/* Active theme hint */
+body[data-theme="light"] .theme-button[data-theme-choice="light"],
+body[data-theme="dark"] .theme-button[data-theme-choice="dark"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Dark mode tag chips */
+body[data-theme="dark"] .tag {
+  background: rgba(148, 163, 184, 0.18) !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  opacity: 1;
+}
+
+body[data-theme="dark"] .tag:hover {
+  background: rgba(148, 163, 184, 0.28) !important;
+  color: #ffffff !important;
+}
+
+/* Dark mode: muted topic colors for tag chips */
+body[data-theme="dark"] .tag-us,
+body[data-theme="dark"] .tag-global,
+body[data-theme="dark"] .tag-europe,
+body[data-theme="dark"] .tag-china,
+body[data-theme="dark"] .tag-japan,
+body[data-theme="dark"] .tag-uk,
+body[data-theme="dark"] .tag-germany,
+body[data-theme="dark"] .tag-canada {
+  background: rgba(59, 130, 246, 0.18) !important;
+  color: #bfdbfe !important;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+body[data-theme="dark"] .tag-growth,
+body[data-theme="dark"] .tag-gdp,
+body[data-theme="dark"] .tag-consumption,
+body[data-theme="dark"] .tag-retail-sales,
+body[data-theme="dark"] .tag-trade,
+body[data-theme="dark"] .tag-exports,
+body[data-theme="dark"] .tag-pmi,
+body[data-theme="dark"] .tag-manufacturing,
+body[data-theme="dark"] .tag-services {
+  background: rgba(34, 197, 94, 0.16) !important;
+  color: #bbf7d0 !important;
+  border-color: rgba(74, 222, 128, 0.32);
+}
+
+body[data-theme="dark"] .tag-inflation,
+body[data-theme="dark"] .tag-producer-prices,
+body[data-theme="dark"] .tag-raw-materials,
+body[data-theme="dark"] .tag-energy,
+body[data-theme="dark"] .tag-oil {
+  background: rgba(249, 115, 22, 0.17) !important;
+  color: #fed7aa !important;
+  border-color: rgba(251, 146, 60, 0.34);
+}
+
+body[data-theme="dark"] .tag-rates,
+body[data-theme="dark"] .tag-fed,
+body[data-theme="dark"] .tag-boe,
+body[data-theme="dark"] .tag-ecb,
+body[data-theme="dark"] .tag-rba,
+body[data-theme="dark"] .tag-central-banks,
+body[data-theme="dark"] .tag-bonds,
+body[data-theme="dark"] .tag-yields {
+  background: rgba(168, 85, 247, 0.17) !important;
+  color: #e9d5ff !important;
+  border-color: rgba(192, 132, 252, 0.34);
+}
+
+body[data-theme="dark"] .tag-markets,
+body[data-theme="dark"] .tag-equities,
+body[data-theme="dark"] .tag-sp500,
+body[data-theme="dark"] .tag-dow,
+body[data-theme="dark"] .tag-nasdaq,
+body[data-theme="dark"] .tag-russell-2000 {
+  background: rgba(20, 184, 166, 0.16) !important;
+  color: #99f6e4 !important;
+  border-color: rgba(45, 212, 191, 0.32);
+}
+
+body[data-theme="dark"] .tag-forecast,
+body[data-theme="dark"] .tag-sentiment,
+body[data-theme="dark"] .tag-michigan,
+body[data-theme="dark"] .tag-ifo,
+body[data-theme="dark"] .tag-chicago-fed {
+  background: rgba(99, 102, 241, 0.17) !important;
+  color: #c7d2fe !important;
+  border-color: rgba(129, 140, 248, 0.34);
+}
+
+body[data-theme="dark"] .tag-regulation,
+body[data-theme="dark"] .tag-white-house,
+body[data-theme="dark"] .tag-fiscal,
+body[data-theme="dark"] .tag-debt,
+body[data-theme="dark"] .tag-borrowing {
+  background: rgba(236, 72, 153, 0.16) !important;
+  color: #fbcfe8 !important;
+  border-color: rgba(244, 114, 182, 0.32);
+}
