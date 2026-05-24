@@ -399,6 +399,20 @@ body[data-theme="dark"] .tag-borrowing {
   border-color: rgba(244, 114, 182, 0.32);
 }
 
+/* Tablet and mobile page padding */
+@media (max-width: 900px) {
+  body {
+    padding-left: 8px;
+    padding-right: 8px;
+    box-sizing: border-box;
+  }
+
+  .site-header-inner {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
 
 /* Mobile compact wire layout */
 @media (max-width: 600px) {
