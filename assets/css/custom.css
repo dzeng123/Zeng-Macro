@@ -401,46 +401,43 @@ body[data-theme="dark"] .tag-borrowing {
 
 
 /* Mobile portrait readability */
+/* Mobile compact wire layout */
 @media (max-width: 600px) {
   body {
     font-size: 16px;
-    line-height: 1.45;
-    padding: 0 16px;
+    line-height: 1.42;
+    padding: 0 18px;
     box-sizing: border-box;
   }
 
   .site-header {
-    margin: 16px 0 24px 0;
-  }
-
-  .site-header-inner {
-    padding: 0;
+    margin: 14px 0 22px 0;
   }
 
   .language-switcher,
   .theme-switcher {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
 
   h1 {
-    font-size: 2rem;
-    line-height: 1.12;
+    font-size: 1.72rem;
+    line-height: 1.15;
     margin-top: 0;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
 
   p {
-    font-size: 1rem;
-    line-height: 1.45;
-    margin-bottom: 28px;
+    font-size: 0.98rem;
+    line-height: 1.42;
+    margin-bottom: 24px;
   }
 
   h2,
   .wire-date-title {
-    font-size: 1.35rem;
+    font-size: 1.15rem;
     line-height: 1.25;
-    margin-top: 28px;
-    margin-bottom: 18px;
+    margin-top: 26px;
+    margin-bottom: 12px;
   }
 
   .wire-list {
@@ -449,14 +446,16 @@ body[data-theme="dark"] .tag-borrowing {
   }
 
   .wire-item {
-    font-size: 1rem;
-    line-height: 1.4;
-    padding: 9px 0 10px 0;
+    font-size: 0.98rem;
+    line-height: 1.38;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
   }
 
   .wire-text {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 3px;
+    font-weight: 400;
   }
 
   .wire-tags {
@@ -465,14 +464,57 @@ body[data-theme="dark"] .tag-borrowing {
   }
 
   .tag {
-    font-size: 0.78rem;
-    padding: 2px 7px;
-    margin-right: 4px;
-    margin-bottom: 3px;
+    font-size: 0.68rem;
+    line-height: 1.1;
+    padding: 1px 5px;
+    margin-right: 3px;
+    margin-bottom: 2px;
+    border-radius: 999px;
+    opacity: 0.72;
   }
 
   .wire-source {
-    font-size: 0.9rem;
+    font-size: 0.78rem;
+    opacity: 0.72;
     white-space: normal;
+  }
+
+  .wire-source a {
+    font-size: 0.78rem;
+  }
+}
+
+
+/* Mobile: soften tags so they do not dominate */
+@media (max-width: 600px) {
+  body[data-theme="light"] .tag {
+    background: #eef2f7 !important;
+    color: #475569 !important;
+  }
+
+  body[data-theme="light"] .tag-growth,
+  body[data-theme="light"] .tag-gdp,
+  body[data-theme="light"] .tag-consumption,
+  body[data-theme="light"] .tag-retail-sales,
+  body[data-theme="light"] .tag-trade,
+  body[data-theme="light"] .tag-exports,
+  body[data-theme="light"] .tag-pmi {
+    background: #edf7f1 !important;
+    color: #3f6f53 !important;
+  }
+
+  body[data-theme="light"] .tag-inflation,
+  body[data-theme="light"] .tag-energy,
+  body[data-theme="light"] .tag-oil {
+    background: #fbf1e8 !important;
+    color: #8a4b19 !important;
+  }
+
+  body[data-theme="light"] .tag-rates,
+  body[data-theme="light"] .tag-fed,
+  body[data-theme="light"] .tag-bonds,
+  body[data-theme="light"] .tag-yields {
+    background: #f3eefc !important;
+    color: #5b3b8c !important;
   }
 }
