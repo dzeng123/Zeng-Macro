@@ -484,37 +484,3 @@ body[data-theme="dark"] .tag-borrowing {
   }
 }
 
-
-/* Mobile: soften tags so they do not dominate */
-@media (max-width: 600px) {
-  body[data-theme="light"] .tag {
-    background: #eef2f7 !important;
-    color: #475569 !important;
-  }
-
-  body[data-theme="light"] .tag-growth,
-  body[data-theme="light"] .tag-gdp,
-  body[data-theme="light"] .tag-consumption,
-  body[data-theme="light"] .tag-retail-sales,
-  body[data-theme="light"] .tag-trade,
-  body[data-theme="light"] .tag-exports,
-  body[data-theme="light"] .tag-pmi {
-    background: #edf7f1 !important;
-    color: #3f6f53 !important;
-  }
-
-  body[data-theme="light"] .tag-inflation,
-  body[data-theme="light"] .tag-energy,
-  body[data-theme="light"] .tag-oil {
-    background: #fbf1e8 !important;
-    color: #8a4b19 !important;
-  }
-
-  body[data-theme="light"] .tag-rates,
-  body[data-theme="light"] .tag-fed,
-  body[data-theme="light"] .tag-bonds,
-  body[data-theme="light"] .tag-yields {
-    background: #f3eefc !important;
-    color: #5b3b8c !important;
-  }
-}
