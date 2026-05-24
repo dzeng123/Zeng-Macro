@@ -447,10 +447,18 @@ body[data-theme="dark"] .tag-borrowing {
 
   h2,
   .wire-date-title {
-    font-size: 0.8rem;
+    font-size: 0.96rem;
     line-height: 1.32;
     margin-top: 24px;
     margin-bottom: 9px;
+  }
+
+  .wire-edition-title {
+    font-size: 0.9rem;
+    line-height: 1.32;
+    margin-top: 22px;
+    margin-bottom: 7px;
+    font-weight: 700;
   }
 
   .wire-list {
