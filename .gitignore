@@ -1,8 +1,10 @@
-public/
-resources/
+_drafts/
 _private/
 Archive_*/
+public/
+resources/
 z_/
 
+.env
 .hugo_build.lock
 *.zzz
