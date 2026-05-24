@@ -17,10 +17,14 @@
         <a href="/zh/wires/" class="{{ if eq .Site.Language.Lang "zh" }}active{{ end }}">中文</a>
       </nav>
 
-      <nav class="theme-switcher" aria-label="Color mode">
-        <button type="button" class="theme-button" data-theme-choice="light">Light</button>
+      <nav class="theme-switcher" aria-label="{{ if eq .Site.Language.Lang "zh" }}颜色模式{{ else }}Color mode{{ end }}">
+        <button type="button" class="theme-button" data-theme-choice="light">
+          {{ if eq .Site.Language.Lang "zh" }}暖纸{{ else }}Light{{ end }}
+        </button>
         <span>|</span>
-        <button type="button" class="theme-button" data-theme-choice="dark">Dark</button>
+        <button type="button" class="theme-button" data-theme-choice="dark">
+          {{ if eq .Site.Language.Lang "zh" }}暗蓝{{ else }}Dark{{ end }}
+        </button>
       </nav>
     </div>
   </header>
