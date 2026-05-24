@@ -530,3 +530,14 @@ body[data-theme="dark"] .tag-borrowing {
     opacity: 0.75;
   }
 }
+
+/* Light mode warm paper background */
+body {
+  background: #fff4e6;
+  color: #111827;
+}
+
+body[data-theme="light"] {
+  background: #fff4e6;
+  color: #111827;
+}
