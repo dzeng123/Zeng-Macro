@@ -398,3 +398,59 @@ body[data-theme="dark"] .tag-borrowing {
   color: #fbcfe8 !important;
   border-color: rgba(244, 114, 182, 0.32);
 }
+
+
+/* Mobile portrait readability */
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .site-header-inner {
+    padding: 0 16px;
+  }
+
+  .language-switcher,
+  .theme-switcher {
+    font-size: 1rem;
+  }
+
+  h1 {
+    font-size: 1.65rem;
+    line-height: 1.2;
+  }
+
+  h2,
+  .wire-date-title {
+    font-size: 1.15rem;
+  }
+
+  .wire-list {
+    padding-left: 0;
+  }
+
+  .wire-item {
+    font-size: 1rem;
+    line-height: 1.55;
+    padding: 8px 0;
+  }
+
+  .wire-text {
+    display: inline;
+  }
+
+  .wire-tags {
+    display: inline;
+    margin-left: 6px;
+  }
+
+  .tag {
+    font-size: 0.82rem;
+    padding: 2px 7px;
+  }
+
+  .wire-source {
+    font-size: 0.95rem;
+  }
+}
