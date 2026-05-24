@@ -403,54 +403,76 @@ body[data-theme="dark"] .tag-borrowing {
 /* Mobile portrait readability */
 @media (max-width: 600px) {
   body {
-    font-size: 17px;
-    line-height: 1.55;
+    font-size: 16px;
+    line-height: 1.45;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+
+  .site-header {
+    margin: 16px 0 24px 0;
   }
 
   .site-header-inner {
-    padding: 0 16px;
+    padding: 0;
   }
 
   .language-switcher,
   .theme-switcher {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
 
   h1 {
-    font-size: 1.65rem;
-    line-height: 1.2;
+    font-size: 2rem;
+    line-height: 1.12;
+    margin-top: 0;
+    margin-bottom: 18px;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.45;
+    margin-bottom: 28px;
   }
 
   h2,
   .wire-date-title {
-    font-size: 1.15rem;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    margin-top: 28px;
+    margin-bottom: 18px;
   }
 
   .wire-list {
     padding-left: 0;
+    margin-left: 0;
   }
 
   .wire-item {
     font-size: 1rem;
-    line-height: 1.55;
-    padding: 8px 0;
+    line-height: 1.4;
+    padding: 9px 0 10px 0;
   }
 
   .wire-text {
-    display: inline;
+    display: block;
+    margin-bottom: 5px;
   }
 
   .wire-tags {
     display: inline;
-    margin-left: 6px;
+    margin-left: 0;
   }
 
   .tag {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     padding: 2px 7px;
+    margin-right: 4px;
+    margin-bottom: 3px;
   }
 
   .wire-source {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    white-space: normal;
   }
 }
