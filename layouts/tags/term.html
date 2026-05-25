@@ -1,7 +1,8 @@
 {{ define "main" }}
 
 <main class="wire-page">
-  {{ $term := .Data.Term }}
+  {{ $term := .Data.Term | lower }}
+  {{ $isCalendarPage := eq $term "calendar" }}
 
   <h1>
     {{ if eq .Site.Language.Lang "zh" }}
@@ -23,19 +24,47 @@
 
       <ul class="wire-list">
         {{ range .Params.items }}
-          {{ if and (eq .visibility "public-wire") (in .tags $term) }}
-            <li class="wire-item">
-              <span class="wire-text">{{ .text }}</span>
+          {{ $item := . }}
+          {{ $matchesCurrentTag := false }}
+          {{ $hasCalendarTag := false }}
 
-              {{ with .tags }}
+          {{ with $item.tags }}
+            {{ range . }}
+              {{ $tag := . | lower }}
+
+              {{ if eq $tag $term }}
+                {{ $matchesCurrentTag = true }}
+              {{ end }}
+
+              {{ if eq $tag "calendar" }}
+                {{ $hasCalendarTag = true }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+
+          {{ $show := false }}
+
+          {{ if and (eq $item.visibility "public-wire") $matchesCurrentTag }}
+            {{ if $isCalendarPage }}
+              {{ $show = true }}
+            {{ else if not $hasCalendarTag }}
+              {{ $show = true }}
+            {{ end }}
+          {{ end }}
+
+          {{ if $show }}
+            <li class="wire-item">
+              <span class="wire-text">{{ $item.text }}</span>
+
+              {{ with $item.tags }}
                 <span class="wire-tags">
                   {{ range . }}
-                    <a class="tag tag-{{ . | urlize }}" href="{{ printf "/tags/%s/" (. | lower | urlize) | relLangURL }}">#{{ . }}</a>
+                    <a class="tag tag-{{ . | lower | urlize }}" href="{{ printf "/search/?tags=%s" (. | lower | urlize) | relLangURL }}">#{{ . }}</a>
                   {{ end }}
                 </span>
               {{ end }}
 
-              {{ with .source }}
+              {{ with $item.source }}
                 <span class="wire-source">
                   | <a href="{{ .url }}" target="_blank" rel="noopener">{{ .publisher }} ↗</a>
                 </span>

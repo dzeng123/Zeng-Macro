@@ -1,7 +1,8 @@
 {{ define "main" }}
 
 <main class="wire-page">
-  {{ $term := .Data.Term }}
+  {{ $term := .Data.Term | lower }}
+  {{ $isCalendarPage := eq $term "calendar" }}
 
   <h1>
     {{ if eq .Site.Language.Lang "zh" }}
@@ -24,17 +25,34 @@
       <ul class="wire-list">
         {{ range .Params.items }}
           {{ $item := . }}
-          {{ $show := false }}
+          {{ $matchesCurrentTag := false }}
+          {{ $hasCalendarTag := false }}
 
           {{ with $item.tags }}
             {{ range . }}
-              {{ if eq (. | lower) $term }}
-                {{ $show = true }}
+              {{ $tag := . | lower }}
+
+              {{ if eq $tag $term }}
+                {{ $matchesCurrentTag = true }}
+              {{ end }}
+
+              {{ if eq $tag "calendar" }}
+                {{ $hasCalendarTag = true }}
               {{ end }}
             {{ end }}
           {{ end }}
 
-          {{ if and (eq $item.visibility "public-wire") $show }}
+          {{ $show := false }}
+
+          {{ if and (eq $item.visibility "public-wire") $matchesCurrentTag }}
+            {{ if $isCalendarPage }}
+              {{ $show = true }}
+            {{ else if not $hasCalendarTag }}
+              {{ $show = true }}
+            {{ end }}
+          {{ end }}
+
+          {{ if $show }}
             <li class="wire-item">
               <span class="wire-text">{{ $item.text }}</span>
 

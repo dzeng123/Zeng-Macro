@@ -75,6 +75,8 @@
     .map(t => t.trim().toLowerCase())
     .filter(Boolean);
 
+  const calendarMode = activeTags.includes("calendar");
+
   const activeBox = document.getElementById("active-tags");
   const noResults = document.getElementById("no-results");
   const sections = document.querySelectorAll(".tag-search-section");
@@ -142,9 +144,11 @@
         .map(t => t.trim().toLowerCase())
         .filter(Boolean);
 
+      const hasCalendarTag = itemTags.includes("calendar");
+
       const match = activeTags.length === 0
-        ? true
-        : activeTags.every(tag => itemTags.includes(tag));
+        ? !hasCalendarTag
+        : activeTags.every(tag => itemTags.includes(tag)) && (calendarMode || !hasCalendarTag);
 
       item.style.display = match ? "" : "none";
 
