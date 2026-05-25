@@ -149,7 +149,7 @@ h1 {
 }
 
 .tag-rates,
-.tag-central-banks,
+.tag-cb,
 .tag-boe {
   background: #f3e8ff;
   color: #6b21a8;
@@ -334,7 +334,7 @@ body[data-theme="dark"] .tag-canada {
 body[data-theme="dark"] .tag-growth,
 body[data-theme="dark"] .tag-gdp,
 body[data-theme="dark"] .tag-consumption,
-body[data-theme="dark"] .tag-retail-sales,
+body[data-theme="dark"] .tag-retail,
 body[data-theme="dark"] .tag-trade,
 body[data-theme="dark"] .tag-exports,
 body[data-theme="dark"] .tag-pmi,
@@ -360,7 +360,7 @@ body[data-theme="dark"] .tag-fed,
 body[data-theme="dark"] .tag-boe,
 body[data-theme="dark"] .tag-ecb,
 body[data-theme="dark"] .tag-rba,
-body[data-theme="dark"] .tag-central-banks,
+body[data-theme="dark"] .tag-cb,
 body[data-theme="dark"] .tag-bonds,
 body[data-theme="dark"] .tag-yields {
   background: rgba(168, 85, 247, 0.17) !important;

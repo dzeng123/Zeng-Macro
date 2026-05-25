@@ -73,7 +73,7 @@ countries:
       - name: "Federal Reserve FOMC Calendar"
         publisher: "Federal Reserve"
         url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-        topics: ["fed", "rates", "central-banks", "minutes"]
+        topics: ["fed", "rates", "cb", "minutes"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -110,7 +110,7 @@ countries:
       - name: "PBOC Monetary Policy"
         publisher: "PBOC"
         url: "https://www.pbc.gov.cn/en/3688006/3688110/index.html"
-        topics: ["pboc", "rates", "central-banks", "credit"]
+        topics: ["pboc", "rates", "cb", "credit"]
         frequency: "event-based"
         public_default: true
         exact_release_required: true
@@ -155,7 +155,7 @@ countries:
       - name: "ECB Monetary Policy Decisions"
         publisher: "ECB"
         url: "https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html"
-        topics: ["ecb", "rates", "central-banks"]
+        topics: ["ecb", "rates", "cb"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -229,7 +229,7 @@ countries:
       - name: "Bank of England Monetary Policy Summary and Minutes"
         publisher: "Bank of England"
         url: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes"
-        topics: ["boe", "rates", "central-banks", "minutes"]
+        topics: ["boe", "rates", "cb", "minutes"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -237,7 +237,7 @@ countries:
       - name: "Bank of England Speeches"
         publisher: "Bank of England"
         url: "https://www.bankofengland.co.uk/news/speeches"
-        topics: ["boe", "speeches", "central-banks"]
+        topics: ["boe", "speeches", "cb"]
         frequency: "event-based"
         public_default: false
         exact_release_required: true
@@ -274,7 +274,7 @@ countries:
       - name: "Bank of Japan Monetary Policy"
         publisher: "Bank of Japan"
         url: "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm"
-        topics: ["boj", "rates", "central-banks"]
+        topics: ["boj", "rates", "cb"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -295,7 +295,7 @@ countries:
       - name: "Reserve Bank of India Monetary Policy"
         publisher: "RBI"
         url: "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx"
-        topics: ["rbi", "rates", "central-banks", "credit"]
+        topics: ["rbi", "rates", "cb", "credit"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -316,7 +316,7 @@ countries:
       - name: "Bank of Canada Rate Announcements"
         publisher: "Bank of Canada"
         url: "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/"
-        topics: ["boc", "rates", "central-banks"]
+        topics: ["boc", "rates", "cb"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -345,7 +345,7 @@ countries:
       - name: "RBA Monetary Policy Decisions"
         publisher: "RBA"
         url: "https://www.rba.gov.au/monetary-policy/int-rate-decisions/"
-        topics: ["rba", "rates", "central-banks"]
+        topics: ["rba", "rates", "cb"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -353,7 +353,7 @@ countries:
       - name: "RBA Minutes"
         publisher: "RBA"
         url: "https://www.rba.gov.au/monetary-policy/rba-board-minutes/"
-        topics: ["rba", "minutes", "rates", "central-banks"]
+        topics: ["rba", "minutes", "rates", "cb"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -382,7 +382,7 @@ countries:
       - name: "Bank of Korea Monetary Policy Decisions"
         publisher: "Bank of Korea"
         url: "https://www.bok.or.kr/eng/bbs/E0000634/list.do?menuNo=400069"
-        topics: ["bok", "rates", "central-banks"]
+        topics: ["bok", "rates", "cb"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -411,7 +411,7 @@ countries:
       - name: "Central Bank of the Republic of China Monetary Policy"
         publisher: "Taiwan Central Bank"
         url: "https://www.cbc.gov.tw/en/lp-432-2.html"
-        topics: ["rates", "central-banks", "currency"]
+        topics: ["rates", "cb", "currency"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -432,7 +432,7 @@ countries:
       - name: "BCB Copom"
         publisher: "Banco Central do Brasil"
         url: "https://www.bcb.gov.br/en/monetarypolicy/copomstatements"
-        topics: ["bcb", "rates", "central-banks", "inflation"]
+        topics: ["bcb", "rates", "cb", "inflation"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -461,7 +461,7 @@ countries:
       - name: "Banco de México Monetary Policy Announcements"
         publisher: "Banco de México"
         url: "https://www.banxico.org.mx/publications-and-press/announcements-of-monetary-policy-decisions/announcements-monetary-policy.html"
-        topics: ["banxico", "rates", "central-banks", "inflation"]
+        topics: ["banxico", "rates", "cb", "inflation"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -469,7 +469,7 @@ countries:
       - name: "Banco de México Minutes"
         publisher: "Banco de México"
         url: "https://www.banxico.org.mx/publications-and-press/minutes-of-the-board-of-governors-meetings-regardi/minutes-monetary-policy-decisions.html"
-        topics: ["banxico", "minutes", "rates", "central-banks"]
+        topics: ["banxico", "minutes", "rates", "cb"]
         frequency: "meeting-based"
         public_default: false
         exact_release_required: true
@@ -490,7 +490,7 @@ countries:
       - name: "CBRT Monetary Policy Committee"
         publisher: "CBRT"
         url: "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases"
-        topics: ["cbrt", "rates", "central-banks", "inflation"]
+        topics: ["cbrt", "rates", "cb", "inflation"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -519,7 +519,7 @@ countries:
       - name: "Bank of Russia Key Rate"
         publisher: "Bank of Russia"
         url: "https://www.cbr.ru/eng/press/keypr/"
-        topics: ["cbr", "rates", "central-banks", "inflation"]
+        topics: ["cbr", "rates", "cb", "inflation"]
         frequency: "meeting-based"
         public_default: true
         exact_release_required: true
@@ -556,7 +556,7 @@ countries:
       - name: "Swiss National Bank Monetary Policy Assessments"
         publisher: "SNB"
         url: "https://www.snb.ch/en/publications/communication/press-releases"
-        topics: ["snb", "rates", "central-banks", "fx"]
+        topics: ["snb", "rates", "cb", "fx"]
         frequency: "quarterly-event-based"
         public_default: true
         exact_release_required: true
