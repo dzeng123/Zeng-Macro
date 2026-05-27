@@ -58,22 +58,23 @@
   </h2>
 
   <ul class="wire-list">
-    {{ range $week, $taxonomy := .Site.Taxonomies.weeks }}
-      {{ $pages := $taxonomy.Pages.ByDate.Reverse }}
-      {{ $latest := (index $pages 0).Date }}
+     {{ range $week, $taxonomy := .Site.Taxonomies.weeks }}
+       {{ $pages := $taxonomy.Pages.ByDate.Reverse }}
+       {{ $hasOlderPage := false }}
+        {{ range $pages }}
+         {{ if lt .Date $cutoff }}
+           {{ $hasOlderPage = true }}
+         {{ end }}
+       {{ end }}
 
-      {{ if lt $latest $cutoff }}
-        <li class="wire-item">
-          <a href="{{ printf "/weeks/%s/" $week | relLangURL }}" class="wire-link">
-            {{ if eq $.Site.Language.Lang "zh" }}
-              {{ $week }}
-            {{ else }}
-              {{ $week }}
-            {{ end }}
-          </a>
-        </li>
+       {{ if $hasOlderPage }}
+         <li class="wire-item">
+           <a href="{{ printf "/weeks/%s/" $week | relLangURL }}" class="wire-link">
+             {{ $week }}
+           </a>
+         </li>
+       {{ end }}
       {{ end }}
-    {{ end }}
   </ul>
 </main>
 
