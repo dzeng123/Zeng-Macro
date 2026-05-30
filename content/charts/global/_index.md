@@ -1,8 +1,9 @@
 ---
-title: "Global"
-description: "Select an economy or subregion."
-page_type: "charts-region"
+title: "Zeng Macro: Charts - Global"
+description: "Charts mapping global macro and market conditions"
+page_type: "charts-economy"
 region: "global"
+economy: "global"
 groups:
   - label: "Global"
     slug: "global"

@@ -1,8 +1,12 @@
 ---
-title: "Americas"
-description: "Select an economy or subregion."
+title: "Zeng Macro: Charts - Americas"
+description: "Charts mapping macro and market conditions in Americas"
 page_type: "charts-region"
 region: "americas"
+build:
+  render: never
+  list: never
+  publishResources: false
 groups:
   - label: "Global"
     slug: "global"

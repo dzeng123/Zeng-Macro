@@ -1,8 +1,12 @@
 ---
-title: "亚洲"
-description: "请选择经济体或子区域。"
+title: "曾观经济：图解宏观：亚洲"
+description: "精选图，多角度呈现宏观与市场脉络"
 page_type: "charts-region"
 region: "asia"
+build:
+  render: never
+  list: never
+  publishResources: false
 groups:
   - label: "Global"
     slug: "global"

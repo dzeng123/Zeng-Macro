@@ -12,9 +12,13 @@
   <header class="site-header">
     <div class="site-header-inner">
       <nav class="section-switcher" aria-label="{{ if eq .Site.Language.Lang "zh" }}主栏目{{ else }}Main sections{{ end }}">
-        <a href="{{ "/wires/" | relLangURL }}" class="{{ if eq .Section "wires" }}active{{ end }}">Wires</a>
+        <a href="{{ "/wires/" | relLangURL }}" class="{{ if eq .Section "wires" }}active{{ end }}">
+          {{ if eq .Site.Language.Lang "zh" }}快讯{{ else }}Wires{{ end }}
+        </a>
         <span>|</span>
-        <a href="{{ "/charts/" | relLangURL }}" class="{{ if eq .Section "charts" }}active{{ end }}">Charts</a>
+        <a href="{{ "/charts/" | relLangURL }}" class="{{ if eq .Section "charts" }}active{{ end }}">
+          {{ if eq .Site.Language.Lang "zh" }}图片{{ else }}Charts{{ end }}
+        </a>
       </nav>
 
       <div class="header-controls">
@@ -100,12 +104,12 @@
           });
 
           document.querySelectorAll(".chart-chip-toggle").forEach(function (item) {
-            item.classList.remove("active");
+            item.classList.remove("expanded");
           });
 
           if (isHidden) {
             panel.removeAttribute("hidden");
-            toggle.classList.add("active");
+            toggle.classList.add("expanded");
           }
         });
       });

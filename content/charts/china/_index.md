@@ -1,8 +1,9 @@
 ---
-title: "China"
-description: "Select an economy or subregion."
-page_type: "charts-region"
+title: "Zeng Macro: Charts - China"
+description: "Charts mapping macro and market conditions in China"
+page_type: "charts-economy"
 region: "china"
+economy: "china"
 groups:
   - label: "Global"
     slug: "global"

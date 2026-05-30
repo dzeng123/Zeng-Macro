@@ -1,8 +1,9 @@
 ---
-title: "US"
-description: "Select an economy or subregion."
-page_type: "charts-region"
+title: "Zeng Macro: Charts - US"
+description: "Charts mapping macro and market conditions in the US"
+page_type: "charts-economy"
 region: "us"
+economy: "us"
 groups:
   - label: "Global"
     slug: "global"

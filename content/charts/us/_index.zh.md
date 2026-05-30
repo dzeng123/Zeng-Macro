@@ -1,8 +1,9 @@
 ---
-title: "美国"
-description: "请选择经济体或子区域。"
-page_type: "charts-region"
+title: "曾观经济：图解宏观：美国"
+description: "精选图，多角度呈现宏观与市场脉络"
+page_type: "charts-economy"
 region: "us"
+economy: "us"
 groups:
   - label: "Global"
     slug: "global"

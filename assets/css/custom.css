@@ -878,6 +878,20 @@ body[data-theme="dark"] .chart-chip-toggle.active {
   border-color: rgba(147, 197, 253, 0.6);
 }
 
+.chart-chip-toggle.expanded {
+  color: #1d4ed8;
+  font-weight: inherit;
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.55);
+}
+
+body[data-theme="dark"] .chart-chip-toggle.expanded {
+  color: #bfdbfe;
+  font-weight: inherit;
+  background: rgba(37, 99, 235, 0.24);
+  border-color: rgba(147, 197, 253, 0.55);
+}
+
 @media (max-width: 600px) {
   .chart-subchips {
     justify-content: flex-start;

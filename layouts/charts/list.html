@@ -10,38 +10,48 @@
   {{ if eq .Params.page_type "charts-home" }}
 
     <nav class="charts-geo-nav" aria-label="{{ if eq .Site.Language.Lang "zh" }}图表地区{{ else }}Chart geography{{ end }}">
-      <a class="chart-chip" href="{{ "/charts/global/" | relLangURL }}">
+      <a class="chart-chip {{ if eq .Params.region "global" }}active{{ end }}" href="{{ "/charts/global/" | relLangURL }}">
         {{ if eq .Site.Language.Lang "zh" }}全球{{ else }}Global{{ end }}
       </a>
-      <a class="chart-chip" href="{{ "/charts/us/" | relLangURL }}">
+
+      <a class="chart-chip {{ if eq .Params.region "us" }}active{{ end }}" href="{{ "/charts/us/" | relLangURL }}">
         {{ if eq .Site.Language.Lang "zh" }}美国{{ else }}US{{ end }}
       </a>
-      <a class="chart-chip" href="{{ "/charts/china/" | relLangURL }}">
+
+      <a class="chart-chip {{ if eq .Params.region "china" }}active{{ end }}" href="{{ "/charts/china/" | relLangURL }}">
         {{ if eq .Site.Language.Lang "zh" }}中国{{ else }}China{{ end }}
       </a>
 
-      <button class="chart-chip chart-chip-toggle" type="button" data-chart-region="europe">
+      <button class="chart-chip chart-chip-toggle {{ if eq .Params.region "europe" }}active{{ end }}" type="button" data-chart-region="europe">
         {{ if eq .Site.Language.Lang "zh" }}欧洲{{ else }}Europe{{ end }}
       </button>
-      <button class="chart-chip chart-chip-toggle" type="button" data-chart-region="asia">
+      <button class="chart-chip chart-chip-toggle {{ if eq .Params.region "asia" }}active{{ end }}" type="button" data-chart-region="asia">
         {{ if eq .Site.Language.Lang "zh" }}亚洲{{ else }}Asia{{ end }}
       </button>
-      <button class="chart-chip chart-chip-toggle" type="button" data-chart-region="americas">
+      <button class="chart-chip chart-chip-toggle {{ if eq .Params.region "americas" }}active{{ end }}" type="button" data-chart-region="americas">
         {{ if eq .Site.Language.Lang "zh" }}美洲{{ else }}Americas{{ end }}
       </button>
-      <button class="chart-chip chart-chip-toggle" type="button" data-chart-region="africa">
+      <button class="chart-chip chart-chip-toggle {{ if eq .Params.region "africa" }}active{{ end }}" type="button" data-chart-region="africa">
         {{ if eq .Site.Language.Lang "zh" }}非洲{{ else }}Africa{{ end }}
       </button>
     </nav>
 
-    <div class="chart-subchips" data-chart-subchips="europe" hidden>
-      <a class="chart-chip economy-chip disabled" href="#">Euro Area</a>
-      <a class="chart-chip economy-chip disabled" href="#">UK</a>
-      <a class="chart-chip economy-chip disabled" href="#">Germany</a>
+    <div class="chart-subchips" data-chart-subchips="europe" {{ if ne .Params.region "europe" }}hidden{{ end }}>
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "euro-area" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}欧元区{{ else }}Euro Area{{ end }}
+      </a>
+
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "uk" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}英国{{ else }}UK{{ end }}
+      </a>
+
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "germany" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}德国{{ else }}Germany{{ end }}
+      </a>
     </div>
 
     <div class="chart-subchips" data-chart-subchips="asia" hidden>
-      <a class="chart-chip economy-chip" href="{{ "/charts/asia/korea/" | relLangURL }}">
+      <a class="chart-chip economy-chip {{ if eq .Params.economy "korea" }}active{{ end }}" href="{{ "/charts/asia/korea/" | relLangURL }}">
         {{ if eq .Site.Language.Lang "zh" }}韩国{{ else }}Korea{{ end }}
       </a>
       <a class="chart-chip economy-chip disabled" href="#">
@@ -55,16 +65,32 @@
       </a>
     </div>
 
-    <div class="chart-subchips" data-chart-subchips="americas" hidden>
-      <a class="chart-chip economy-chip disabled" href="#">Canada</a>
-      <a class="chart-chip economy-chip disabled" href="#">Brazil</a>
-      <a class="chart-chip economy-chip disabled" href="#">Mexico</a>
+    <div class="chart-subchips" data-chart-subchips="americas" {{ if ne .Params.region "americas" }}hidden{{ end }}>
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "canada" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}加拿大{{ else }}Canada{{ end }}
+      </a>
+
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "mexico" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}墨西哥{{ else }}Mexico{{ end }}
+      </a>
+
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "brazil" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}巴西{{ else }}Brazil{{ end }}
+      </a>
     </div>
 
-    <div class="chart-subchips" data-chart-subchips="africa" hidden>
-      <a class="chart-chip economy-chip disabled" href="#">South Africa</a>
-      <a class="chart-chip economy-chip disabled" href="#">Egypt</a>
-      <a class="chart-chip economy-chip disabled" href="#">Nigeria</a>
+    <div class="chart-subchips" data-chart-subchips="africa" {{ if ne .Params.region "africa" }}hidden{{ end }}>
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "south-africa" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}南非{{ else }}South Africa{{ end }}
+      </a>
+
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "egypt" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}埃及{{ else }}Egypt{{ end }}
+      </a>
+
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "nigeria" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}尼日利亚{{ else }}Nigeria{{ end }}
+      </a>
     </div>
 
   {{ else if eq .Params.page_type "charts-region" }}
@@ -97,32 +123,32 @@
   {{ else if eq .Params.page_type "charts-economy" }}
 
     <nav class="charts-geo-nav" aria-label="{{ if eq .Site.Language.Lang "zh" }}图表地区{{ else }}Chart geography{{ end }}">
-      <a class="chart-chip" href="{{ "/charts/global/" | relLangURL }}">
+      <a class="chart-chip {{ if eq .Params.region "global" }}active{{ end }}" href="{{ "/charts/global/" | relLangURL }}">
         {{ if eq .Site.Language.Lang "zh" }}全球{{ else }}Global{{ end }}
       </a>
-      <a class="chart-chip" href="{{ "/charts/us/" | relLangURL }}">
+      <a class="chart-chip {{ if eq .Params.region "us" }}active{{ end }}" href="{{ "/charts/us/" | relLangURL }}">
         {{ if eq .Site.Language.Lang "zh" }}美国{{ else }}US{{ end }}
       </a>
-      <a class="chart-chip" href="{{ "/charts/china/" | relLangURL }}">
+      <a class="chart-chip {{ if eq .Params.region "china" }}active{{ end }}" href="{{ "/charts/china/" | relLangURL }}">
         {{ if eq .Site.Language.Lang "zh" }}中国{{ else }}China{{ end }}
       </a>
 
-      <button class="chart-chip chart-chip-toggle" type="button" data-chart-region="europe">
+      <button class="chart-chip chart-chip-toggle {{ if eq .Params.region "europe" }}active{{ end }}" type="button" data-chart-region="europe">
         {{ if eq .Site.Language.Lang "zh" }}欧洲{{ else }}Europe{{ end }}
       </button>
-      <button class="chart-chip chart-chip-toggle" type="button" data-chart-region="asia">
+      <button class="chart-chip chart-chip-toggle {{ if eq .Params.region "asia" }}active{{ end }}" type="button" data-chart-region="asia">
         {{ if eq .Site.Language.Lang "zh" }}亚洲{{ else }}Asia{{ end }}
       </button>
-      <button class="chart-chip chart-chip-toggle" type="button" data-chart-region="americas">
+      <button class="chart-chip chart-chip-toggle {{ if eq .Params.region "americas" }}active{{ end }}" type="button" data-chart-region="americas">
         {{ if eq .Site.Language.Lang "zh" }}美洲{{ else }}Americas{{ end }}
       </button>
-      <button class="chart-chip chart-chip-toggle" type="button" data-chart-region="africa">
+      <button class="chart-chip chart-chip-toggle {{ if eq .Params.region "africa" }}active{{ end }}" type="button" data-chart-region="africa">
         {{ if eq .Site.Language.Lang "zh" }}非洲{{ else }}Africa{{ end }}
       </button>
     </nav>
 
-    <div class="chart-subchips" data-chart-subchips="asia">
-      <a class="chart-chip economy-chip active" href="{{ "/charts/asia/korea/" | relLangURL }}">
+    <div class="chart-subchips" data-chart-subchips="asia" {{ if ne .Params.region "asia" }}hidden{{ end }}>
+      <a class="chart-chip economy-chip {{ if eq .Params.economy "korea" }}active{{ end }}" href="{{ "/charts/asia/korea/" | relLangURL }}">
         {{ if eq .Site.Language.Lang "zh" }}韩国{{ else }}Korea{{ end }}
       </a>
       <a class="chart-chip economy-chip disabled" href="#">
@@ -136,22 +162,46 @@
       </a>
     </div>
 
-    <div class="chart-subchips" data-chart-subchips="europe" hidden>
-      <a class="chart-chip economy-chip disabled" href="#">Euro Area</a>
-      <a class="chart-chip economy-chip disabled" href="#">UK</a>
-      <a class="chart-chip economy-chip disabled" href="#">Germany</a>
+    <div class="chart-subchips" data-chart-subchips="europe" {{ if ne .Params.region "europe" }}hidden{{ end }}>
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "euro-area" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}欧元区{{ else }}Euro Area{{ end }}
+      </a>
+
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "uk" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}英国{{ else }}UK{{ end }}
+      </a>
+
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "germany" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}德国{{ else }}Germany{{ end }}
+      </a>
     </div>
 
-    <div class="chart-subchips" data-chart-subchips="americas" hidden>
-      <a class="chart-chip economy-chip disabled" href="#">Canada</a>
-      <a class="chart-chip economy-chip disabled" href="#">Brazil</a>
-      <a class="chart-chip economy-chip disabled" href="#">Mexico</a>
+    <div class="chart-subchips" data-chart-subchips="americas" {{ if ne .Params.region "americas" }}hidden{{ end }}>
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "canada" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}加拿大{{ else }}Canada{{ end }}
+      </a>
+
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "mexico" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}墨西哥{{ else }}Mexico{{ end }}
+      </a>
+
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "brazil" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}巴西{{ else }}Brazil{{ end }}
+      </a>
     </div>
 
-    <div class="chart-subchips" data-chart-subchips="africa" hidden>
-      <a class="chart-chip economy-chip disabled" href="#">South Africa</a>
-      <a class="chart-chip economy-chip disabled" href="#">Egypt</a>
-      <a class="chart-chip economy-chip disabled" href="#">Nigeria</a>
+    <div class="chart-subchips" data-chart-subchips="africa" {{ if ne .Params.region "africa" }}hidden{{ end }}>
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "south-africa" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}南非{{ else }}South Africa{{ end }}
+      </a>
+
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "egypt" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}埃及{{ else }}Egypt{{ end }}
+      </a>
+
+      <a class="chart-chip economy-chip disabled {{ if eq .Params.economy "nigeria" }}active{{ end }}" href="#">
+        {{ if eq .Site.Language.Lang "zh" }}尼日利亚{{ else }}Nigeria{{ end }}
+      </a>
     </div>
 
     {{ if .Params.charts }}

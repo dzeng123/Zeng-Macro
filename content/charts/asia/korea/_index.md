@@ -1,6 +1,6 @@
 ---
-title: "Korea"
-description: "A six-chart macro panel for Korea."
+title: "Zeng Macro: Charts - Korea"
+description: "Charts mapping macro and market conditions in Korea"
 page_type: "charts-economy"
 region: "asia"
 economy: "korea"

@@ -1,8 +1,12 @@
 ---
-title: "Africa"
-description: "Select an economy or subregion."
+title: "Zeng Macro: Charts - Africa"
+description: "Charts mapping macro and market conditions in Africa"
 page_type: "charts-region"
 region: "africa"
+build:
+  render: never
+  list: never
+  publishResources: false
 groups:
   - label: "Global"
     slug: "global"

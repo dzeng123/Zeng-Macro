@@ -1,8 +1,12 @@
 ---
-title: "Europe"
-description: "Select an economy or subregion."
+title: "Zeng Macro: Charts - Europe"
+description: "Charts mapping macro and market conditions in Europe"
 page_type: "charts-region"
 region: "europe"
+build:
+  render: never
+  list: never
+  publishResources: false
 groups:
   - label: "Global"
     slug: "global"

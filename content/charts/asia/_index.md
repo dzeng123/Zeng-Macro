@@ -1,8 +1,12 @@
 ---
-title: "Asia"
-description: "Select an economy or subregion."
+title: "Zeng Macro: Charts - Asia"
+description: "Charts mapping macro and market conditions in Asia"
 page_type: "charts-region"
 region: "asia"
+build:
+  render: never
+  list: never
+  publishResources: false
 groups:
   - label: "Global"
     slug: "global"
