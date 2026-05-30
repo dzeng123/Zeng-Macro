@@ -1,5 +1,5 @@
 ---
-title: "Zeng Macro: News Wire"
+title: "Zeng Macro: Wires"
 description: "One-liners tracking global macro and markets."
 ---
 

@@ -83,6 +83,32 @@
           localStorage.setItem("theme", chosenTheme);
         });
       });
+
+      const chartToggles = document.querySelectorAll("[data-chart-region]");
+
+      chartToggles.forEach(function (toggle) {
+        toggle.addEventListener("click", function () {
+          const region = toggle.getAttribute("data-chart-region");
+          const panel = document.querySelector('[data-chart-subchips="' + region + '"]');
+
+          if (!panel) return;
+
+          const isHidden = panel.hasAttribute("hidden");
+
+          document.querySelectorAll(".chart-subchips").forEach(function (item) {
+            item.setAttribute("hidden", "");
+          });
+
+          document.querySelectorAll(".chart-chip-toggle").forEach(function (item) {
+            item.classList.remove("active");
+          });
+
+          if (isHidden) {
+            panel.removeAttribute("hidden");
+            toggle.classList.add("active");
+          }
+        });
+      });
     });
   </script>
 </body>

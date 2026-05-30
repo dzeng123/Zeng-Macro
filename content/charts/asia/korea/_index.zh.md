@@ -1,6 +1,6 @@
 ---
-title: "韩国"
-description: "韩国六图宏观面板。"
+title: "曾观经济：图解宏观：韩国"
+description: "精选图，多角度呈现宏观与市场脉络"
 page_type: "charts-economy"
 region: "asia"
 economy: "korea"

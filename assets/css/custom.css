@@ -787,3 +787,100 @@ body[data-theme="dark"] .chart-card-header p {
     font-size: 0.82rem;
   }
 }
+
+/* Charts expandable sub-chip navigation */
+.charts-geo-nav,
+.charts-economy-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  margin: 1rem 0 0.55rem 0;
+}
+
+/* One unified chip style for both links and buttons */
+.chart-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.20rem 0.62rem;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  border-radius: 999px;
+  color: #1d4ed8;
+  background: rgba(255, 255, 255, 0.38);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: inherit;
+  line-height: 1.15;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+/* Remove browser-default button styling without changing chip size */
+button.chart-chip,
+.chart-chip-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  cursor: pointer;
+}
+
+.chart-chip:hover,
+.chart-chip-toggle:hover {
+  text-decoration: none;
+  background: rgba(37, 99, 235, 0.10);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+.chart-chip.active,
+.chart-chip-toggle.active {
+  font-weight: 700;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.35);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.chart-subchips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.28rem;
+  margin: 0.05rem 0 1.2rem 0;
+  padding-left: 0;
+}
+
+.chart-subchips[hidden] {
+  display: none;
+}
+
+.economy-chip.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Dark mode chips */
+body[data-theme="dark"] .chart-chip {
+  color: #bfdbfe;
+  background: rgba(30, 41, 59, 0.55);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+body[data-theme="dark"] .chart-chip:hover,
+body[data-theme="dark"] .chart-chip-toggle:hover {
+  background: rgba(37, 99, 235, 0.24);
+  border-color: rgba(147, 197, 253, 0.45);
+}
+
+body[data-theme="dark"] .chart-chip.active,
+body[data-theme="dark"] .chart-chip-toggle.active {
+  color: #ffffff;
+  background: rgba(37, 99, 235, 0.32);
+  border-color: rgba(147, 197, 253, 0.6);
+}
+
+@media (max-width: 600px) {
+  .chart-subchips {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+}

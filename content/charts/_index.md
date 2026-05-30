@@ -1,6 +1,6 @@
 ---
-title: "Zeng Macro: Macro in Charts"
-description: "Charts tracking global macro and market conditions."
+title: "Zeng Macro: Charts"
+description: "Charts mapping global macro and market conditions."
 page_type: "charts-home"
 groups:
   - label: "Global"

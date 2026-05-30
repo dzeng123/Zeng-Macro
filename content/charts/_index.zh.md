@@ -1,6 +1,6 @@
 ---
 title: "曾观经济：图解宏观"
-description: "用精选图表追踪全球宏观、政策、市场与风险。"
+description: "精选图，多角度呈现宏观与市场脉络"
 page_type: "charts-home"
 groups:
   - label: "Global"
