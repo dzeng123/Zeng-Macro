@@ -11,21 +11,55 @@
 <body data-theme="light">
   <header class="site-header">
     <div class="site-header-inner">
-      <nav class="language-switcher">
-        <a href="/en/wires/" class="{{ if eq .Site.Language.Lang "en" }}active{{ end }}">English</a>
+      <nav class="section-switcher" aria-label="{{ if eq .Site.Language.Lang "zh" }}主栏目{{ else }}Main sections{{ end }}">
+        <a href="{{ "/wires/" | relLangURL }}" class="{{ if eq .Section "wires" }}active{{ end }}">Wires</a>
         <span>|</span>
-        <a href="/zh/wires/" class="{{ if eq .Site.Language.Lang "zh" }}active{{ end }}">中文</a>
+        <a href="{{ "/charts/" | relLangURL }}" class="{{ if eq .Section "charts" }}active{{ end }}">Charts</a>
       </nav>
 
-      <nav class="theme-switcher" aria-label="{{ if eq .Site.Language.Lang "zh" }}颜色模式{{ else }}Color mode{{ end }}">
-        <button type="button" class="theme-button" data-theme-choice="light">
-          {{ if eq .Site.Language.Lang "zh" }}暖纸{{ else }}Light{{ end }}
-        </button>
-        <span>|</span>
-        <button type="button" class="theme-button" data-theme-choice="dark">
-          {{ if eq .Site.Language.Lang "zh" }}暗蓝{{ else }}Dark{{ end }}
-        </button>
-      </nav>
+      <div class="header-controls">
+        {{ $enURL := "/en/wires/" }}
+        {{ $zhURL := "/zh/wires/" }}
+
+        {{ if eq .Section "charts" }}
+          {{ $enURL = "/en/charts/" }}
+          {{ $zhURL = "/zh/charts/" }}
+        {{ end }}
+
+        {{ if .IsTranslated }}
+          {{ range .Translations }}
+            {{ if eq .Language.Lang "en" }}
+              {{ $enURL = .RelPermalink }}
+            {{ else if eq .Language.Lang "zh" }}
+              {{ $zhURL = .RelPermalink }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+
+        {{ if eq .Site.Language.Lang "en" }}
+          {{ $enURL = .RelPermalink }}
+        {{ else if eq .Site.Language.Lang "zh" }}
+          {{ $zhURL = .RelPermalink }}
+        {{ end }}
+
+        <nav class="language-switcher">
+          <a href="{{ $enURL }}" class="{{ if eq .Site.Language.Lang "en" }}active{{ end }}">English</a>
+          <span>|</span>
+          <a href="{{ $zhURL }}" class="{{ if eq .Site.Language.Lang "zh" }}active{{ end }}">中文</a>
+        </nav>
+
+        <span class="header-divider">·</span>
+
+        <nav class="theme-switcher" aria-label="{{ if eq .Site.Language.Lang "zh" }}颜色模式{{ else }}Color mode{{ end }}">
+          <button type="button" class="theme-button" data-theme-choice="light">
+            {{ if eq .Site.Language.Lang "zh" }}暖纸{{ else }}Light{{ end }}
+          </button>
+          <span>|</span>
+          <button type="button" class="theme-button" data-theme-choice="dark">
+            {{ if eq .Site.Language.Lang "zh" }}暗蓝{{ else }}Dark{{ end }}
+          </button>
+        </nav>
+      </div>
     </div>
   </header>
 

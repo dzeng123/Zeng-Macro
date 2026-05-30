@@ -1,0 +1,115 @@
+{{ define "main" }}
+
+<main class="charts-page">
+  <h1>{{ .Title }}</h1>
+
+  {{ with .Params.description }}
+    <p class="charts-description">{{ . }}</p>
+  {{ end }}
+
+  {{ if eq .Params.page_type "charts-home" }}
+
+    <nav class="charts-geo-nav" aria-label="{{ if eq .Site.Language.Lang "zh" }}图表地区{{ else }}Chart geography{{ end }}">
+      {{ range .Params.groups }}
+        <a class="chart-chip" href="{{ .url | relLangURL }}">{{ .label }}</a>
+      {{ end }}
+    </nav>
+
+  {{ else if eq .Params.page_type "charts-region" }}
+
+    <nav class="charts-geo-nav" aria-label="{{ if eq .Site.Language.Lang "zh" }}图表地区{{ else }}Chart geography{{ end }}">
+      {{ range .Params.groups }}
+        <a class="chart-chip {{ if eq .slug $.Params.region }}active{{ end }}" href="{{ .url | relLangURL }}">{{ .label }}</a>
+      {{ end }}
+    </nav>
+
+    {{ if .Params.children }}
+      <section class="charts-subsection">
+        <h2>{{ if eq .Site.Language.Lang "zh" }}请选择经济体或子区域{{ else }}Select an economy or subregion{{ end }}</h2>
+        <nav class="charts-economy-nav">
+          {{ range .Params.children }}
+            <a class="chart-chip economy-chip" href="{{ .url | relLangURL }}">{{ .label }}</a>
+          {{ end }}
+        </nav>
+      </section>
+    {{ else }}
+      <p class="charts-coming-soon">
+        {{ if eq .Site.Language.Lang "zh" }}
+          这个页面会随着图表增加逐步扩展。
+        {{ else }}
+          This page will expand as more charts are added.
+        {{ end }}
+      </p>
+    {{ end }}
+
+  {{ else if eq .Params.page_type "charts-economy" }}
+
+    <nav class="charts-breadcrumb">
+      <a href="{{ "/charts/" | relLangURL }}">Charts</a>
+      {{ with .Params.parent_url }}
+        <span>›</span>
+        <a href="{{ . | relLangURL }}">{{ $.Params.parent_label }}</a>
+      {{ end }}
+      <span>›</span>
+      <span>{{ .Title }}</span>
+    </nav>
+
+    {{ if .Params.charts }}
+      <section class="chart-grid" aria-label="{{ .Title }} charts">
+        {{ range .Params.charts }}
+          <article class="chart-card">
+            <div class="chart-card-header">
+              <h2>{{ .title }}</h2>
+              {{ with .subtitle }}
+                <p>{{ . }}</p>
+              {{ end }}
+            </div>
+
+            <img src="{{ .image | relURL }}" alt="{{ .alt | default .title }}">
+
+            <div class="chart-meta">
+              {{ with .source }}
+                <span>
+                  {{ if eq $.Site.Language.Lang "zh" }}
+                    来源：{{ . }}
+                  {{ else }}
+                    Source: {{ . }}
+                  {{ end }}
+                </span>
+              {{ end }}
+
+              {{ with .updated }}
+                <span>{{ . }}</span>
+              {{ end }}
+            </div>
+
+            {{ with .note }}
+              <p class="chart-note">{{ . }}</p>
+            {{ end }}
+          </article>
+        {{ end }}
+      </section>
+    {{ else }}
+      <p class="charts-coming-soon">
+        {{ if eq .Site.Language.Lang "zh" }}
+          图表即将加入。
+        {{ else }}
+          Charts coming soon.
+        {{ end }}
+      </p>
+    {{ end }}
+
+  {{ else }}
+
+    <ul class="wire-list">
+      {{ range .Pages.ByTitle }}
+        <li class="wire-item">
+          <a href="{{ .RelPermalink }}" class="wire-link">{{ .Title }}</a>
+        </li>
+      {{ end }}
+    </ul>
+
+  {{ end }}
+</main>
+
+{{ end }}

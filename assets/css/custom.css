@@ -541,3 +541,249 @@ body[data-theme="light"] {
   background: #fff4e6;
   color: #111827;
 }
+
+/* Main section navigation */
+.section-switcher {
+  font-size: 1.0rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.section-switcher a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.section-switcher a:hover {
+  text-decoration: underline;
+}
+
+.section-switcher a.active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+.header-divider {
+  color: #6b7280;
+}
+
+/* Charts pages */
+.charts-page {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.charts-page h1 {
+  margin-bottom: 0.35rem;
+}
+
+.charts-description {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.charts-geo-nav,
+.charts-economy-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 1.5rem 0;
+}
+
+.chart-chip {
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  border-radius: 999px;
+  color: #1d4ed8;
+  background: rgba(255, 255, 255, 0.38);
+  text-decoration: none;
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.chart-chip:hover {
+  text-decoration: none;
+  background: rgba(37, 99, 235, 0.10);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+.chart-chip.active {
+  font-weight: 700;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.35);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.charts-subsection {
+  margin-top: 1.5rem;
+}
+
+.charts-subsection h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+}
+
+.charts-coming-soon {
+  color: #6b7280;
+  font-style: italic;
+  margin-top: 1.5rem;
+}
+
+.charts-breadcrumb {
+  margin: 0.2rem 0 1.2rem 0;
+  font-size: 0.92rem;
+  color: #6b7280;
+}
+
+.charts-breadcrumb a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.charts-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.charts-breadcrumb span {
+  margin-right: 0.35rem;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.0rem;
+  margin-top: 1.2rem;
+}
+
+.chart-card {
+  background: #fff4e6;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  border-radius: 12px;
+  padding: 0.75rem;
+  overflow: hidden;
+}
+
+.chart-card-header h2 {
+  font-size: 0.98rem;
+  line-height: 1.25;
+  margin: 0 0 0.18rem 0;
+  color: #111827;
+}
+
+.chart-card-header p {
+  font-size: 0.78rem;
+  line-height: 1.25;
+  margin: 0 0 0.55rem 0;
+  color: #4b5563;
+}
+
+.chart-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+.chart-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  margin-top: 0.45rem;
+  color: #6b7280;
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.chart-note {
+  color: #6b7280;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  margin: 0.35rem 0 0 0;
+}
+
+/* Dark mode for charts: keep chart cards as warm-paper inserts */
+body[data-theme="dark"] .charts-description,
+body[data-theme="dark"] .charts-coming-soon,
+body[data-theme="dark"] .charts-breadcrumb,
+body[data-theme="dark"] .chart-note {
+  color: #cbd5e1;
+}
+
+body[data-theme="dark"] .chart-chip {
+  color: #bfdbfe;
+  background: rgba(30, 41, 59, 0.55);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+body[data-theme="dark"] .chart-chip:hover {
+  background: rgba(37, 99, 235, 0.24);
+  border-color: rgba(147, 197, 253, 0.45);
+}
+
+body[data-theme="dark"] .chart-chip.active {
+  color: #ffffff;
+  background: rgba(37, 99, 235, 0.32);
+  border-color: rgba(147, 197, 253, 0.6);
+}
+
+body[data-theme="dark"] .chart-card {
+  background: #fff4e6;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+body[data-theme="dark"] .chart-card-header h2 {
+  color: #111827;
+}
+
+body[data-theme="dark"] .chart-card-header p {
+  color: #4b5563;
+}
+
+@media (max-width: 1000px) {
+  .chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header-inner {
+    gap: 0.65rem;
+  }
+
+  .section-switcher,
+  .language-switcher,
+  .theme-switcher {
+    font-size: 0.88rem;
+  }
+
+  .header-controls {
+    gap: 0.3rem;
+  }
+
+  .chart-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .chart-card {
+    padding: 0.65rem;
+    border-radius: 10px;
+  }
+
+  .chart-card-header h2 {
+    font-size: 1.0rem;
+  }
+
+  .chart-card-header p {
+    font-size: 0.82rem;
+  }
+}
