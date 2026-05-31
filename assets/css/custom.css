@@ -898,3 +898,30 @@ body[data-theme="dark"] .chart-chip-toggle.expanded {
     margin-left: 0;
   }
 }
+
+
+.chip-label-short {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .chip-label-full {
+    display: none;
+  }
+
+  .chip-label-short {
+    display: inline;
+  }
+
+  .chart-chip {
+    padding: 0.16rem 0.46rem;
+    font-size: 0.82rem;
+    line-height: 1.1;
+  }
+
+  .charts-geo-nav,
+  .charts-economy-nav,
+  .chart-subchips {
+    gap: 0.22rem;
+  }
+}

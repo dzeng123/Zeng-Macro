@@ -19,11 +19,13 @@
       </a>
 
       <a class="chart-chip {{ if eq .Params.region "china" }}active{{ end }}" href="{{ "/charts/china/" | relLangURL }}">
-        {{ if eq .Site.Language.Lang "zh" }}中国{{ else }}China{{ end }}
+        <span class="chip-label-full">{{ if eq .Site.Language.Lang "zh" }}中国{{ else }}China{{ end }}</span>
+        <span class="chip-label-short">{{ if eq .Site.Language.Lang "zh" }}中国{{ else }}CN{{ end }}</span>
       </a>
 
       <button class="chart-chip chart-chip-toggle {{ if eq .Params.region "europe" }}active{{ end }}" type="button" data-chart-region="europe">
-        {{ if eq .Site.Language.Lang "zh" }}欧洲{{ else }}Europe{{ end }}
+        <span class="chip-label-full">{{ if eq .Site.Language.Lang "zh" }}欧洲{{ else }}Europe{{ end }}</span>
+        <span class="chip-label-short">{{ if eq .Site.Language.Lang "zh" }}欧洲{{ else }}EU{{ end }}</span>
       </button>
       <button class="chart-chip chart-chip-toggle {{ if eq .Params.region "asia" }}active{{ end }}" type="button" data-chart-region="asia">
         {{ if eq .Site.Language.Lang "zh" }}亚洲{{ else }}Asia{{ end }}
@@ -130,11 +132,13 @@
         {{ if eq .Site.Language.Lang "zh" }}美国{{ else }}US{{ end }}
       </a>
       <a class="chart-chip {{ if eq .Params.region "china" }}active{{ end }}" href="{{ "/charts/china/" | relLangURL }}">
-        {{ if eq .Site.Language.Lang "zh" }}中国{{ else }}China{{ end }}
+        <span class="chip-label-full">{{ if eq .Site.Language.Lang "zh" }}中国{{ else }}China{{ end }}</span>
+        <span class="chip-label-short">{{ if eq .Site.Language.Lang "zh" }}中国{{ else }}CN{{ end }}</span>
       </a>
 
       <button class="chart-chip chart-chip-toggle {{ if eq .Params.region "europe" }}active{{ end }}" type="button" data-chart-region="europe">
-        {{ if eq .Site.Language.Lang "zh" }}欧洲{{ else }}Europe{{ end }}
+        <span class="chip-label-full">{{ if eq .Site.Language.Lang "zh" }}欧洲{{ else }}Europe{{ end }}</span>
+        <span class="chip-label-short">{{ if eq .Site.Language.Lang "zh" }}欧洲{{ else }}EU{{ end }}</span>
       </button>
       <button class="chart-chip chart-chip-toggle {{ if eq .Params.region "asia" }}active{{ end }}" type="button" data-chart-region="asia">
         {{ if eq .Site.Language.Lang "zh" }}亚洲{{ else }}Asia{{ end }}
