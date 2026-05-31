@@ -57,7 +57,7 @@
       <a class="chart-chip economy-chip disabled" href="#">
         {{ if eq .Site.Language.Lang "zh" }}日本{{ else }}Japan{{ end }}
       </a>
-      <a class="chart-chip economy-chip disabled" href="#">
+      <a class="chart-chip economy-chip {{ if eq .Params.economy "taiwan" }}active{{ end }}" href="{{ "/charts/asia/taiwan/" | relLangURL }}">
         {{ if eq .Site.Language.Lang "zh" }}台湾{{ else }}Taiwan{{ end }}
       </a>
       <a class="chart-chip economy-chip disabled" href="#">
@@ -154,7 +154,7 @@
       <a class="chart-chip economy-chip disabled" href="#">
         {{ if eq .Site.Language.Lang "zh" }}日本{{ else }}Japan{{ end }}
       </a>
-      <a class="chart-chip economy-chip disabled" href="#">
+      <a class="chart-chip economy-chip {{ if eq .Params.economy "taiwan" }}active{{ end }}" href="{{ "/charts/asia/taiwan/" | relLangURL }}">
         {{ if eq .Site.Language.Lang "zh" }}台湾{{ else }}Taiwan{{ end }}
       </a>
       <a class="chart-chip economy-chip disabled" href="#">

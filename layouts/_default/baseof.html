@@ -109,7 +109,10 @@
 
           if (isHidden) {
             panel.removeAttribute("hidden");
-            toggle.classList.add("expanded");
+
+            if (!toggle.classList.contains("active")) {
+              toggle.classList.add("expanded");
+            }
           }
         });
       });
