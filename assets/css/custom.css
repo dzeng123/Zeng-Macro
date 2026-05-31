@@ -969,3 +969,25 @@ body[data-theme="dark"] .section-switcher a.active {
   font-weight: 700;
   text-decoration: underline;
 }
+
+
+/* Tighter sticky header spacing */
+body {
+  margin: 0 auto;
+}
+
+.site-header {
+  margin: 12px 0 24px 0;
+  padding: 12px 0 12px 0;
+}
+
+@media (max-width: 600px) {
+  body {
+    margin: 0 auto;
+  }
+
+  .site-header {
+    margin: 12px 0 18px 0;
+    padding: 12px 0 12px 0;
+  }
+}
