@@ -925,3 +925,35 @@ body[data-theme="dark"] .chart-chip-toggle.expanded {
     gap: 0.22rem;
   }
 }
+
+/* Main section navigation accent */
+.section-switcher a {
+  color: #b91c1c;
+  text-decoration: none;
+}
+
+.section-switcher a:hover {
+  color: #991b1b;
+  text-decoration: underline;
+}
+
+.section-switcher a.active {
+  color: #991b1b;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Dark mode */
+body[data-theme="dark"] .section-switcher a {
+  color: #fca5a5;
+}
+
+body[data-theme="dark"] .section-switcher a:hover {
+  color: #fecaca;
+}
+
+body[data-theme="dark"] .section-switcher a.active {
+  color: #fecaca;
+  font-weight: 700;
+  text-decoration: underline;
+}
