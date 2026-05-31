@@ -203,8 +203,8 @@ h1 {
   top: 0;
   z-index: 1000;
   width: 100%;
-  margin: 0 0 18px 0;
-  padding: 12px 0 9px 0;
+  margin: 0 0 6px 0;
+  padding: 12px 0 12px 0;
   background: #fff4e6;
   border-bottom: 1px solid rgba(17, 24, 39, 0.08);
 }
@@ -436,7 +436,7 @@ body[data-theme="dark"] .tag-borrowing {
   }
 
   .site-header {
-    margin: 12px 0 18px 0;
+    margin: 12px 0 12px 0;
   }
 
   .language-switcher,
